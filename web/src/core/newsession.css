@@ -1,0 +1,11 @@
+/* Nouvelle session (NewSession.tsx) : seulement les jetons du thème. */
+.newterm { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; width: 100%; padding: 10px 12px; border: 1.5px dashed var(--line-2); background: var(--raised) }
+.newterm label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; min-width: 0 }
+.newterm label span { font-size: 11.5px; color: var(--ink-3) }
+.newterm input {
+  font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: var(--r); padding: 7px 9px; min-width: 0; box-shadow: 1px 1px 0 var(--line); outline: none;
+}
+.newterm input:focus-visible { outline: 2px solid var(--mid); outline-offset: 1px }
+.newterm .btns { flex: none }
+.newterm .acterr { flex-basis: 100% }

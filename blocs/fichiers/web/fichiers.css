@@ -1,0 +1,231 @@
+/* Bloc Fichiers : seulement des jetons du thème (aucune couleur, aucune police à soi). */
+
+/* ---------- Deux fenêtres : les endroits, le dossier ---------- */
+.fi { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; padding: 16px 24px 24px }
+.fi > .pane { min-height: 0; gap: 0; position: relative }
+.fi .pane-h h3, .fi-fenetre .pane-h h3 { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.fi-cote { flex: 1; min-height: 0; overflow: auto; padding: 6px 0 12px }
+.fi-cote h4 { margin: 14px 12px 4px; font-family: var(--fd); font-weight: 400; font-size: 11px; color: var(--ink-3) }
+.fi-lieu, .fi-lien { color: inherit; text-decoration: none; border-left: 3px solid transparent }
+.fi-lieu { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 5px 8px; padding: 9px 12px 9px 9px }
+.fi-lieu small { color: var(--ink-3); font-size: 11px }
+.fi-lieu canvas { grid-column: 1 / -1 }
+.fi-lien { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 9px; min-width: 0 }
+.fi-lien > span { min-width: 0; flex: 1 }
+.fi-lien b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.fi-lien small { display: block; color: var(--ink-3); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.fi-lieu:hover, .fi-lien:hover { background: var(--raised) }
+.fi-lieu[aria-current], .fi-lien[aria-current] { background: var(--raised); border-left-color: var(--ink) }
+.fi-carte { display: flex; flex-direction: column; margin: 0 -8px }
+
+/* ---------- Barres ---------- */
+.fi-barre { display: flex; align-items: center; gap: 8px; padding: 8px 12px 0; min-width: 0 }
+.fi-retour { display: none; color: var(--ink) }
+.fi-fil { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding: 2px 0 }
+.fi-fil button { font: inherit; color: var(--ink-2); background: none; border: 0; padding: 3px 4px }
+.fi-fil button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.fi-fil b { padding: 3px 4px; font-weight: 700 }
+.fi-fil svg.i { width: 11px; height: 11px; color: var(--ink-3); flex: none }
+.fi-etoile.on svg { fill: currentColor; color: var(--caution) }
+.fi-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 10px; border-bottom: 1.5px dashed var(--line-2) }
+.fi-cherche {
+  flex: 1; min-width: 150px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1.5px solid var(--line-2);
+  border-radius: var(--r); background: var(--raised); color: var(--ink-3);
+}
+.fi-cherche:focus-within { border-color: var(--ink-3) }
+.fi-cherche input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; outline: none; padding: 6px 0 }
+.fi-cherche input::placeholder, .fi-nouveau input::placeholder { color: var(--ink-3); opacity: 1 }
+.fi-seg { display: flex; border: 1.5px solid var(--line); border-radius: var(--r) }
+.fi-seg button { display: grid; place-items: center; font: inherit; font-size: 12px; color: var(--ink-2); background: var(--panel); border: 0; padding: 5px 9px; min-height: 28px }
+.fi-seg button + button { border-left: 1.5px solid var(--line) }
+.fi-seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.fi-nouveau { display: flex; gap: 8px; padding: 10px 12px; border-bottom: 1.5px dashed var(--line-2) }
+.fi-nouveau input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line-2); border-radius: var(--r); padding: 6px 10px; outline: none }
+.fi-nouveau input:focus { border-color: var(--ink-3) }
+.fi-mot { margin: 0; padding: 10px 14px; color: var(--ink-2) }
+.fi-mot b { color: var(--ink); overflow-wrap: anywhere }
+.fi-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 12px; border-top: 1.5px solid var(--line); background: var(--panel) }
+.fi-pied .btn { text-decoration: none }
+.fi-pied .acterr { flex-basis: 100% }
+.fi-infos { margin-right: auto; color: var(--ink-3); font-size: 12px }
+
+/* ---------- Les fichiers ---------- */
+.fi-rayons { flex: 1; min-height: 0; overflow: auto; padding: 8px 0; outline: none; overscroll-behavior: contain }
+.fi-rayons > .empty, .fi-rayons > .btn { margin: 8px 14px }
+.fi-long { position: relative }
+.fi-item { position: absolute; min-width: 0; cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.fi-item b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
+.fi-date, .fi-poids { color: var(--ink-3); font-size: 11.5px; white-space: nowrap }
+.fi-mini { position: relative; display: grid; place-items: center; overflow: hidden; color: var(--ink-2); flex: none }
+.fi-mini img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: auto }
+.fi-mini.dossier { color: var(--ink) }
+.fi-sorte { position: absolute; left: 5px; bottom: 5px; padding: 0 5px; font-family: var(--fd); font-size: 9.5px; background: var(--panel); color: var(--ink); border: 1px solid var(--line) }
+.fi-coche { position: absolute; right: 5px; top: 5px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--panel); border: 1.5px solid var(--line) }
+.fi-coche svg.i { width: 14px; height: 14px; color: var(--ink) }
+
+.fi-rayons.liste .fi-item { display: grid; grid-template-columns: 34px minmax(0, 1fr) 110px 80px; align-items: center; gap: 0 12px; padding: 0 10px; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 18%, transparent) }
+.fi-rayons.liste .fi-mini { width: 34px; height: 30px }
+.fi-rayons.liste .fi-sorte { display: none }
+.fi-rayons.liste .fi-poids { text-align: right }
+.fi-rayons.liste.choix .fi-coche { right: 7px; top: 5px }
+.fi-rayons.liste .fi-item:hover, .fi-rayons.liste .fi-item[aria-selected="true"] { background: var(--raised) }
+
+.fi-rayons.grille .fi-item { display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr) auto; gap: 1px 6px; padding: 5px 6px 8px }
+.fi-rayons.grille .fi-mini { grid-column: 1 / -1; border: 1.5px solid color-mix(in srgb, var(--line) 35%, transparent); background: var(--raised) }
+.fi-rayons.grille .fi-mini > svg.i { width: 34px; height: 34px }
+.fi-rayons.grille .fi-mini.dossier { background: var(--hero) }
+.fi-rayons.grille .fi-item b { grid-column: 1 / -1; font-size: 12px; margin-top: 3px }
+.fi-rayons.grille .fi-date { overflow: hidden; text-overflow: ellipsis }
+.fi-rayons.grille .fi-date, .fi-rayons.grille .fi-poids { font-size: 11px }
+.fi-rayons.grille .fi-item:hover .fi-mini { border-color: var(--line) }
+.fi-rayons .fi-item[aria-selected="true"] .fi-mini { border-color: var(--line); box-shadow: 2px 2px 0 var(--line) }
+.fi-rayons:focus-visible .fi-item.ici { outline: 2px solid var(--ink); outline-offset: -2px }
+
+/* ---------- Envois ---------- */
+.fi-envois { list-style: none; margin: 0; padding: 0; border-bottom: 1.5px dashed var(--line-2); max-height: 30%; overflow: auto; flex: none }
+.fi-envois li { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 12px }
+.fi-envois b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.fi-envois b, .fi-envois span:not(.fi-jauge), .fi-envois button { position: relative }
+.fi-jauge { position: absolute; inset: 0 auto 0 0; background: var(--calm-wash) }
+.fi-envois .bad { color: var(--fault) }
+.fi-envois .bad .fi-jauge { background: var(--fault-wash) }
+.fi-envois button { display: grid; place-items: center; width: 26px; height: 26px; border: 0; background: none; color: inherit }
+.fi-depot { position: absolute; inset: 40px 12px 12px; z-index: 5; display: grid; place-items: center; text-align: center; padding: 20px; font-family: var(--fd); font-size: 16px; color: var(--ink); background: color-mix(in srgb, var(--panel) 92%, transparent); border: 2px dashed var(--line); pointer-events: none }
+
+/* ---------- Fenêtres par-dessus ---------- */
+.fi-voile { position: fixed; inset: 0; z-index: 45; background: var(--scrim); display: grid; place-items: center; padding: 24px }
+.pane.fi-fenetre { gap: 0; min-height: 0; max-height: 100%; outline: none; box-shadow: 4px 4px 0 var(--line); overflow: hidden }
+.fi-fermer { display: grid; place-items: center; width: 26px; height: 22px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); padding: 0; flex: none }
+.fi-fermer svg.i { width: 13px; height: 13px }
+.fi-petite { width: min(460px, 100%) }
+.fi-choix { overflow: auto; min-height: 0 }
+.fi-select { width: min(680px, 100%); height: min(640px, 100%) }
+.fi-select .fi-cherche { flex: none; margin: 6px 12px 0 }
+.fi-select .fi-fil { flex: none; padding: 4px 12px 0 }
+.fi-raccourcis { display: flex; flex: none; gap: 6px; padding: 10px 12px 4px; overflow-x: auto; scrollbar-width: none }
+.fi-raccourcis .chip { font: inherit; font-size: 12px; white-space: nowrap; flex: none }
+.fi-raccourcis .chip svg.i { width: 12px; height: 12px }
+.fi-raccourcis .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+
+.fi-visio { width: 100%; height: 100% }
+.fi-scene { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: var(--raised) }
+.fi-scene > iframe { width: 100%; height: 100%; border: 0; background: var(--foam) }
+.fi-scene > video { width: 100%; height: 100%; object-fit: contain; background: var(--night) }
+.fi-scene > audio { width: min(520px, 90%); place-self: center }
+.fi-scene.image, .fi-scene.raw { touch-action: pan-y pinch-zoom }
+.fi-photo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; min-height: 0; overflow: hidden }
+.fi-photo img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; grid-area: 1 / 1; image-rendering: auto }
+.fi-photo.gros { display: block; overflow: auto }
+.fi-photo.gros img { max-width: none; max-height: none; cursor: zoom-out }
+.fi-attente { grid-area: 1 / 1; place-self: center; color: var(--ink-3); padding: 20px }
+.fi-rate { place-self: center; max-width: 420px; padding: 20px }
+.fi-page, .fi-code, .fi-table { overflow: auto; min-height: 0; background: var(--panel); padding: 18px 60px }
+.fi-page > * { max-width: 78ch; margin-inline: auto }
+.fi-code pre { margin: 0; font: inherit; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink) }
+.fi-table table { border-collapse: collapse; font-size: 12.5px }
+.fi-table th, .fi-table td { padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--line) 25%, transparent); text-align: left; vertical-align: top }
+.fi-table th { background: var(--raised); position: sticky; top: -18px }
+.fi-table .n { text-align: right; white-space: nowrap; color: var(--ink-3) }
+.fi-coupe { color: var(--ink-3); font-size: 12px; margin: 0 0 12px }
+.fi-pas { position: absolute; top: 50%; width: 38px; height: 52px; margin-top: -26px; display: grid; place-items: center; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line) }
+.fi-pas.avant { left: 10px }
+.fi-pas.apres { right: 12px }
+
+/* Word, Excel, PowerPoint : toute la place. */
+.fi-voile:has(.fi-doc) { padding: 10px }
+.fi-scene.bureau > iframe { grid-area: 1 / 1 }
+.fi-ouvre { z-index: 1; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); padding: 10px 16px; color: var(--ink) }
+.pane-h + .fi-garde, .fi-garde { background: var(--fault-wash); border: 0; border-top: 1.5px solid var(--line); flex-wrap: wrap }
+.fi-versions { list-style: none; margin: 0; padding: 4px 0; overflow: auto; min-height: 0 }
+.fi-versions button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 14px; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 18%, transparent); text-align: left }
+.fi-versions button:hover { background: var(--raised) }
+.fi-versions span { color: var(--ink-3); white-space: nowrap }
+
+/* ---------- Ranger, chercher, corbeille ---------- */
+.fi-fini { display: flex; align-items: center; gap: 10px; color: var(--ink); background: var(--calm-wash); border-bottom: 1.5px dashed var(--line-2) }
+.fi-fini > span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.fi-fini .acterr { display: block }
+.fi-fini a { color: inherit; font-weight: 700 }
+.fi-partout { display: flex; align-items: center; gap: 8px; padding: 9px 14px; color: var(--ink); text-decoration: none; border-bottom: 1.5px dashed var(--line-2) }
+.fi-partout:hover { background: var(--raised) }
+.fi-partout svg.i { flex: none }
+.fi-forme { display: flex; flex-direction: column; gap: 12px; padding: 14px 12px }
+.fi-forme .fi-seg { align-self: flex-start }
+.fi-forme label { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; font-size: 12px; color: var(--ink-2) }
+.fi-forme input { font: inherit; font-size: 14px; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line-2); border-radius: var(--r); padding: 8px 10px; outline: none; min-width: 0 }
+.fi-forme input:focus { border-color: var(--ink-3) }
+.fi-champs { display: flex; gap: 10px }
+.fi-forme .fi-court { flex: 0 0 120px }
+.fi-apercu { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 0 12px; border-top: 1.5px dashed var(--line-2) }
+.fi-apercu li { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 7px 0; font-size: 12.5px; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 18%, transparent) }
+.fi-apercu span, .fi-apercu b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.fi-apercu span { color: var(--ink-3) }
+.fi-apercu .bad b, .fi-apercu .bad small { color: var(--fault) }
+.fi-apercu small { grid-column: 2 }
+.fi-resultats { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 0 10px }
+.fi-resultats > .empty { margin: 8px 14px }
+.fi-resultats h4 { margin: 12px 14px 4px; font-family: var(--fd); font-weight: 400; font-size: 11px; color: var(--ink-3) }
+.fi-trouve { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 7px 14px; color: inherit; text-decoration: none; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 18%, transparent) }
+.fi-trouve:hover, .fi-trouve:has(:checked) { background: var(--raised) }
+.fi-trouve:focus-visible, .fi-trouve:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px }
+.fi-trouve .fi-mini { width: 40px; height: 34px }
+.fi-trouve .fi-sorte { display: none }
+.fi-trouve b { display: block; font-weight: 600; overflow-wrap: anywhere }
+.fi-trouve small { color: var(--ink-3); font-size: 11.5px; overflow-wrap: anywhere }
+.fi-trouve .fi-poids { text-align: right }
+.fi-extrait { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere }
+.fi-extrait mark { background: none; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.fi-bas { border-bottom: 1.5px dashed var(--line-2); padding: 0 }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 759px) {
+  .fi { display: flex; flex-direction: column; padding: 12px 12px calc(62px + env(safe-area-inset-bottom)) }
+  .fi > .pane { flex: 1 }
+  .fi:not(.fi-accueil) .fi-side, .fi-accueil .fi-main { display: none }
+  .fi-lieu, .fi-lien { padding-block: 11px }
+  .fi-retour { display: grid; place-items: center; width: 40px; height: 40px; margin: -4px 0 -4px -8px }
+  .fi-fil button, .fi-fil b { padding-block: 9px }
+  .fi-barre { padding-top: 4px }
+  .fi-outils { padding-top: 4px }
+  .fi-cherche { flex-basis: 100% }
+  .fi-seg:first-of-type { flex: 1 0 auto }
+  .fi-seg:first-of-type button { flex: 1 0 auto }
+  .fi-outils > .btn { flex: 1 0 auto; justify-content: center }
+  .fi-cherche input, .fi-nouveau input { font-size: 16px; padding-block: 9px } /* 16 px : Safari ne zoome pas au focus */
+  .fi-seg button { min-height: 38px; min-width: 38px }
+  .fi-outils .btn, .fi-pied .btn, .fi-nouveau .btn { min-height: 42px }
+  .fi-raccourcis .chip { min-height: 36px; padding-inline: 12px }
+  .fi-rayons.liste .fi-item { grid-template: auto auto / 44px minmax(0, 1fr) auto; align-content: center; gap: 1px 10px }
+  .fi-rayons.liste .fi-mini { width: 44px; height: 42px; grid-row: 1 / 3 }
+  .fi-rayons.liste .fi-item b { grid-column: 2 / -1 }
+  .fi-rayons.liste.choix .fi-coche { right: 11px; top: 11px }
+  .fi-rayons.grille .fi-date { display: none }
+  .fi-rayons.grille .fi-poids { justify-self: start }
+  .fi-voile, .fi-voile:has(.fi-doc) { padding: 0; place-items: end stretch }
+  .pane.fi-fenetre { width: 100%; box-shadow: none; border-width: 1.5px 0 0; padding-bottom: env(safe-area-inset-bottom) }
+  .fi-visio { padding-top: env(safe-area-inset-top) }
+  .fi-visio { height: 100dvh }
+  .fi-select { height: calc(100dvh - env(safe-area-inset-top) - 24px) }
+  .fi-fermer { width: 38px; height: 34px }
+  .fi-visio .fi-infos, .fi-main > .fi-pied .fi-infos { flex-basis: 100% }
+  .fi-main > .fi-pied { padding: 8px 10px; gap: 6px }
+  .fi-main > .fi-pied > .btn { flex: 1 0 auto; justify-content: center }
+  /* Un document : une seule rangée de boutons, le reste de l'écran pour lui. Renommer, corbeille et favori restent dans le dossier. */
+  .fi-doc > .fi-pied { flex-wrap: nowrap; padding: 6px 10px }
+  .fi-doc .fi-pied .fi-infos { flex: 1; min-width: 0 }
+  .fi-doc > .fi-pied > :is(.fi-etoile, [aria-label="Renommer"], [aria-label="Mettre à la corbeille"]) { display: none }
+  .fi-doc > .fi-pied > :is([aria-label="Versions"], [aria-label="Télécharger"]) { font-size: 0; gap: 0; min-width: 44px; justify-content: center }
+  .fi-forme input { font-size: 16px }
+  .fi-champs { flex-wrap: wrap }
+  .fi-apercu li { grid-template-columns: 1fr }
+  .fi-apercu small { grid-column: 1 }
+  .fi-trouve { padding: 9px 12px }
+  .fi-page, .fi-code, .fi-table { padding: 14px }
+  .fi-table th { top: -14px }
+  .fi-scene.image .fi-pas, .fi-scene.raw .fi-pas { display: none } /* on glisse du doigt */
+  .fi-pas { top: auto; bottom: 10px; margin: 0; width: 46px; height: 44px }
+}
+a.btn.fi-range { color: var(--calm); text-decoration: none }
+/* Sur la Maison, en Moyen : trois endroits et quatre fichiers tiennent sans défiler. */
+.casier[data-h="2"] > .pane:has(> .fi-carte) { gap: 0; padding-bottom: 4px }
+.casier[data-h="2"] .fi-carte > a, .casier[data-h="2"] .fi-carte > button { padding-top: 5px; padding-bottom: 5px }

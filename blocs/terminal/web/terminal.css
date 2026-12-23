@@ -1,0 +1,62 @@
+/* Bloc Terminal : seulement les jetons du thème (maquettes/phone.html ?v=terminal, lagon.html En cours). */
+
+/* ---------- Carte « En cours » ---------- */
+.termcard { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.termcard .run pre { white-space: pre }
+.termcard .run pre span { display: block; overflow: hidden; text-overflow: ellipsis }
+.termnew { display: flex; justify-content: flex-end }
+.newbtns { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* ---------- Plein écran ---------- */
+.termfull { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--ground) }
+.termbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px 0; min-height: 36px; color: var(--ink-3); font-size: 11.5px }
+.termst { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; white-space: nowrap }
+.termtools, .termfind { display: inline-flex; align-items: center; gap: 4px }
+.termtools .btn, .termfind .btn { padding: 3px 8px; min-height: 0 }
+.termfind input {
+  font: inherit; font-size: 12px; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: var(--r); width: 200px; padding: 4px 8px; min-width: 0; box-shadow: 1px 1px 0 var(--line); outline: none;
+}
+.termfind input:focus-visible { outline: 2px solid var(--mid); outline-offset: 1px }
+.termsent { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2) }
+.termhost {
+  position: relative; flex: 1 1 0; min-height: 0; margin: 8px 12px 12px; padding: 8px 4px 8px 10px; overflow: hidden;
+  background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line);
+}
+/* xterm hors du flux : sa hauteur ne pousse jamais la page (fit lit la taille de .termhost). */
+.termhost .xterm { position: absolute; inset: 8px 4px 8px 10px }
+.termhost .xterm-viewport { background-color: var(--panel) !important }
+.termhost .xterm-viewport::-webkit-scrollbar { width: 8px }
+.termhost .xterm-viewport::-webkit-scrollbar-thumb { background: var(--line-2) }
+.termgone {
+  position: absolute; inset: 44px 12px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+}
+
+/* Barre de touches (téléphone, au-dessus du clavier) */
+.keys { display: flex; gap: 5px; padding: 7px 8px; background: var(--raised); border-top: 1.5px solid var(--line); overflow-x: auto; flex: none; -webkit-overflow-scrolling: touch }
+.keys button {
+  flex: none; min-width: 40px; height: 36px; padding: 0 9px; border: 1.5px solid var(--line); border-radius: var(--r);
+  background: var(--panel); color: var(--ink); font: inherit; font-weight: 700; font-size: 12px; box-shadow: 1px 1px 0 var(--line);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.keys button.on { background: var(--ink); color: var(--ground) }
+
+/* ---------- Onglet Sessions (téléphone) ---------- */
+.termlist { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; overflow: auto }
+.termrow { display: flex; align-items: center; gap: 6px; padding-right: 8px; border-top: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent) }
+.termrow:first-child { border-top: 0 }
+.termrow .row { border-top: 0; flex: 1; min-width: 0 }
+.termrow .confirm { flex-wrap: wrap; justify-content: flex-end }
+.termlist > .newbtns { align-self: flex-start }
+
+@media (max-width: 759px) {
+  .termbar { padding: 6px 12px 0; min-height: 30px }
+  .termtools { display: none }
+  .termhost { margin: 6px 8px 8px; padding: 6px 2px 6px 6px }
+  .termhost .xterm { inset: 6px 2px 6px 6px }
+  /* Plein écran sans onglets : défineBloc({ immersive: true }) (le cœur s'en charge, maquette phone.html ?v=terminal). */
+}
+@media (prefers-reduced-motion: reduce) {
+  .termhost .xterm-cursor-blink { animation: none !important }
+}

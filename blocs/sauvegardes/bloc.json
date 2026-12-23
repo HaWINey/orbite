@@ -1,0 +1,7 @@
+{
+  "name": "sauvegardes",
+  "title": "Sauvegardes",
+  "icon": "file",
+  "order": 40,
+  "enabled": false
+}

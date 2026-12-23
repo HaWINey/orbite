@@ -1,0 +1,42 @@
+/* La planète musicale : l'espace est nuit à toute heure, la fiche reste une fenêtre d'Orbite. */
+.mu-defile.mup { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 0; background: var(--night) }
+.mup-scene { position: relative; flex: 1; min-height: 0; overflow: hidden }
+.mup-scene canvas { position: absolute; left: 0; top: 0 }
+.mup-ciel { width: 100%; height: 100%; image-rendering: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.mup-ciel:active { cursor: grabbing }
+.mup-scene > .sr { left: 0; top: 0; margin: 0; padding: 0; list-style: none }
+
+.mup-bas { position: absolute; right: 20px; bottom: 20px; width: min(360px, calc(100% - 40px)); color: var(--ink); pointer-events: none }
+.mup-bas.haut { left: 20px; right: auto; top: 20px; bottom: auto }
+.mup-bas > * { pointer-events: auto }
+.mup-mot { margin: 0 0 0 auto; width: fit-content; padding: 8px 12px; color: var(--foam); background: color-mix(in srgb, var(--night) 76%, transparent); text-align: right; pointer-events: none }
+.mup-mot b { display: block; font-family: var(--fd); font-weight: 400; font-size: 19px; line-height: 1.25 }
+.mup-mot span { display: block; margin-top: 4px; font-size: 12.5px; opacity: .82 }
+.mup-mot .btn { margin-top: 12px; pointer-events: auto }
+.mup-mot em, .mup-fiche em { display: block; font-style: normal; font-weight: 600 }
+.mup-bas .mu-erreur { margin: 0; background: var(--panel) }
+
+.mup-fiche { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px 14px; padding: 14px; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--mid); animation: mup-monte .22s ease-out }
+@keyframes mup-monte { from { transform: translateY(16px); opacity: 0 } }
+.mup-fiche .mu-pochette { width: 72px }
+.mup-tx { min-width: 0; align-self: center; padding-right: 30px }
+.mup-tx h2 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 19px; line-height: 1.2; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2 }
+.mup-tx p { margin: 4px 0 0; font-size: 12px; color: var(--ink-3) }
+.mup-tx p b { display: block; color: var(--ink); font-size: 13px }
+.mup-tx p span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mup-fermer { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink-3) }
+.mup-fermer:hover { color: var(--ink) }
+.mup-fermer:focus-visible { outline-offset: -4px }
+.mup-gestes { grid-column: 1 / -1; display: flex; gap: 8px }
+.mup-gestes .btn { flex: 1; min-height: 44px; white-space: nowrap }
+.mup-fiche em { grid-column: 1 / -1; color: var(--fault) }
+
+@media (max-width: 759px) {
+  /* Une bande de hauteur fixe : choisir une lune ne déplace pas le ciel. */
+  .mup-bas, .mup-bas.haut { position: relative; inset: auto; flex: none; display: grid; align-items: end; width: 100%; min-height: 170px; padding: 0 12px 12px; background: var(--night) }
+  .mup-mot { align-self: center; width: auto; margin: 0; padding: 0 12px; background: none; text-align: center }
+  .mup-mot b { font-size: 17px }
+  .mup-fiche { grid-template-columns: 60px minmax(0, 1fr); gap: 10px 12px; padding: 11px 12px }
+  .mup-fiche .mu-pochette { width: 60px }
+  .mup-tx h2 { font-size: 15px }
+}

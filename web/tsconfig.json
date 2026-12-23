@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "allowImportingTsExtensions": true,
+    "baseUrl": ".",
+    "paths": {
+      "@orbite/core": ["src/core/index.ts"],
+      "@orbite/core/*": ["src/core/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "vitest.config.ts", "precache.ts", "../blocs/*/web"]
+}

@@ -1,0 +1,100 @@
+/* Bloc Calendrier : seulement des jetons du thème (aucune couleur à soi). */
+
+/* ---------- La règle des 12 heures ---------- */
+.cal-regle { min-width: 0 }
+.cal-regle svg { display: block; width: 100%; height: 120px; overflow: visible }
+.cal-regle text { font-family: var(--f); font-size: 10.5px; fill: var(--ink-2) }
+.cal-regle .heure { font-size: 10px; fill: var(--ink-3) }
+.cal-regle .eau { fill: none; stroke: var(--mid); stroke-width: 1.5 }
+.cal-regle .trait { stroke: var(--line); stroke-width: 1 }
+.cal-regle .freq { fill: var(--mid); opacity: .55 }
+.cal-regle .tige { stroke: var(--line); stroke-dasharray: 2 2 }
+.cal-regle .borne { fill: var(--ground); stroke: var(--ink-3) }
+.cal-regle .forte .tige { stroke: var(--mid); stroke-dasharray: none }
+.cal-regle .forte .borne { fill: var(--mid); stroke: var(--mid) }
+.cal-regle .forte text { fill: var(--ink); font-weight: 700 }
+.cal-regle .voile { fill: var(--ink-2) }
+.cal-regle .coque { fill: var(--mid) }
+.cal-note { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12px; margin-top: 4px }
+.cal-note.bad { color: var(--fault) }
+
+.cal-ls { display: flex; flex-direction: column }
+.cal-l { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 2px; border-top: 1px dashed var(--line); color: var(--ink); text-decoration: none }
+.cal-l:first-child, .cal-groupe + .cal-l { border-top: 0 }
+.cal-l:hover { background: var(--raised) }
+.cal-l .h { color: var(--ink-2); font-size: 12px }
+.cal-l .tx, .cal-ev .tx { min-width: 0 }
+.cal-l b { display: flex; align-items: center; gap: 6px; font-weight: 700 }
+.cal-l .q, .cal-ev .q, .cal-tache .q { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.4 }
+
+/* ---------- Vue pleine page ---------- */
+.cal-full { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 32px }
+.cal-grille { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start }
+.cal-col { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.cal-liste { display: flex; flex-direction: column }
+.cal-ev { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 7px 2px; border-top: 1px dashed var(--line) }
+.cal-ev:first-child { border-top: 0 }
+.cal-ev .h { color: var(--ink-3); white-space: nowrap }
+.cal-ev b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cal-ev.forte b { font-weight: 700 }
+.cal-ev .f { color: var(--ink-3); font-size: 11.5px; white-space: nowrap }
+.cal-ev.cal-continu { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center }
+.cal-vide { color: var(--ink-3); padding: 6px 2px }
+
+.cal-groupe { margin: 12px 0 2px; color: var(--ink-3); font-size: 11.5px; letter-spacing: .02em }
+.cal-groupe:first-child { margin-top: 2px }
+.cal-tache { border-top: 1px solid var(--line); }
+.cal-tache:first-of-type { border-top: 0 }
+.cal-tache > button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 2px; border: 0; background: none; text-align: left }
+.cal-tache > button .tx { min-width: 0 }
+.cal-tache > button b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cal-tache > button span.s { display: block; color: var(--ink-3); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cal-tache > button .p { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; text-align: right }
+.cal-detail { display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 14px 18px }
+.cal-detail code, .cal-ligne { font-family: var(--f); font-size: 11.5px; color: var(--ink); background: var(--raised); border: 1px solid var(--line); padding: 6px 8px; overflow-x: auto; white-space: pre; display: block }
+.cal-detail pre, .cal-sortie { margin: 0; font: inherit; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; border-left: 2px solid var(--line); padding: 2px 0 2px 10px; max-height: 16em; overflow: auto }
+.cal-kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 12px; font-size: 12px }
+.cal-kv .k { color: var(--ink-3) }
+.cal-kv .v.bad { color: var(--fault) }
+.cal-kv .v.warn { color: var(--caution) }
+
+.cal-lancement { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px dashed var(--line) }
+.cal-lancement:first-child { border-top: 0 }
+.cal-lancement .t { display: flex; gap: 8px; align-items: center }
+.cal-lancement .t b { font-weight: 600 }
+.cal-lancement .t span { color: var(--ink-3); font-size: 11.5px; margin-left: auto }
+
+/* ---------- Formulaire ---------- */
+.cal-form { display: flex; flex-direction: column; gap: 12px }
+.cal-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--ink-3) }
+.cal-form .rang { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end }
+.cal-form input, .cal-form select {
+  font: inherit; font-size: 12.5px; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--r);
+  padding: 6px 8px; min-width: 0
+}
+.cal-form input:focus, .cal-form select:focus { outline: 2px solid var(--flag); outline-offset: 1px }
+.cal-form input.cmd { width: 100%; font-size: 12px }
+.cal-form .apercu { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1.5px dashed var(--line-2); background: var(--raised) }
+.cal-form .apercu b { font-weight: 700 }
+.cal-form .apercu span { color: var(--ink-2); font-size: 12px }
+.cal-form .apercu .bad { color: var(--fault); font-weight: 600 }
+.cal-form .astuce { color: var(--ink-3); font-size: 11.5px }
+.cal-ok { color: var(--calm); font-weight: 600; font-size: 12px }
+
+@media (max-width: 759px) {
+  .cal-carte .cal-regle { display: none }
+  .cal-l { grid-template-columns: 78px minmax(0, 1fr); gap: 10px }
+  .cal-full { padding: 12px 16px 24px; gap: 14px }
+  .cal-grille { display: flex; flex-direction: column; gap: 14px }
+  .cal-ev { grid-template-columns: 92px minmax(0, 1fr) }
+  .cal-ev .f { display: none }
+  .cal-ev.cal-continu .f { display: inline }
+  .cal-detail { padding-left: 4px }
+  .cal-kv { grid-template-columns: 96px minmax(0, 1fr) }
+  .cal-form input, .cal-form select { font-size: 16px }
+}
+/* Sur la Maison : la liste d'abord ; la règle seulement s'il y a la place. */
+.casier[data-h="1"] .cal-regle { display: none }
+.casier[data-h="1"] > .cal-carte { gap: 0; padding-bottom: 4px }
+.casier[data-h="1"] > .cal-carte > .pane-h { margin-bottom: 2px }
+

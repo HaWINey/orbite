@@ -1,0 +1,117 @@
+/* Bloc Souvenirs : fenêtre Mac rayée, photo bord à bord, légende en police pixel (maquettes/phone.html, .photo/.cap/.pager).
+   Seulement des jetons du thème. */
+
+.pane.souv { gap: 0; overflow: hidden }
+.souv-stage { position: relative; aspect-ratio: 4 / 3; max-height: 340px; width: 100%; background: var(--deep); border-bottom: 1.5px solid var(--line); overflow: hidden; touch-action: pan-y pinch-zoom }
+.souv-photo {
+  position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none;
+  transition: opacity .9s ease;
+}
+.souv-stage.quick .souv-photo { transition: none }
+.souv-photo.on { opacity: 1; pointer-events: auto }
+.souv-photo img, .souv-tile img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: auto; user-select: none }
+.souv-photo:focus-visible { outline-offset: -3px }
+button.souv-tile { width: 100%; padding: 0; border: 0; background: none; color: inherit }
+button.souv-tile { border: 1.5px solid var(--line) }
+.souv-jouer {
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; display: grid; place-items: center;
+  background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); pointer-events: none
+}
+.souv-jouer svg { width: 26px; height: 26px; fill: currentColor }
+button:hover > .souv-jouer, .souv-ecran:hover > .souv-jouer { background: var(--ink); color: var(--panel) }
+/* Le cadre prend la forme de la vidéo ; la barre de commandes (44 px) s'ajoute dessous. */
+.souv-stage.cadre, .souv-tile.cadre { box-sizing: content-box; aspect-ratio: var(--forme); padding-bottom: 44px }
+.souv-stage.cadre { max-height: min(68vh, 540px) }
+.souv-film { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--deep) }
+.souv-ecran { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: pointer }
+.souv-ecran video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+/* Quand le cadre atteint sa hauteur maximale, l'image floue remplit les côtés au lieu de bandes noires. */
+.souv-photo .souv-flou, .souv-tile .souv-flou { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); max-width: none; filter: blur(18px) }
+.souv-cmd { flex: none; height: 44px; box-sizing: border-box; display: flex; align-items: center; background: var(--panel); color: var(--ink); border-top: 1.5px solid var(--line) }
+.souv-cmd button { flex: none; width: 40px; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer }
+.souv-cmd button:first-child { width: 44px; border-right: 1.5px solid var(--line); margin-right: 10px }
+.souv-cmd button:hover { background: var(--raised) }
+.souv-cmd button:active { background: var(--ink); color: var(--panel) }
+.souv-cmd button:focus-visible { outline-offset: -3px }
+.souv-cmd svg { width: 18px; height: 18px }
+.souv-cmd button:first-child svg { fill: currentColor }
+.souv-temps { flex: none; font-family: var(--fd); font-size: 11px; color: var(--ink-2); padding: 0 4px 0 10px; white-space: nowrap }
+.souv-film:fullscreen .souv-ecran { background: var(--night) }
+
+/* Barre carrée, remplie en pixels : celle de la vidéo et celle des photos */
+.souv-barre { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; touch-action: pan-y }
+.souv-barre::-webkit-slider-runnable-track {
+  height: 10px; box-sizing: border-box; border: 1.5px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--panel) 4px 6px), linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised)
+}
+.souv-barre::-moz-range-track {
+  height: 10px; box-sizing: border-box; border: 1.5px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--panel) 4px 6px), linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised)
+}
+.souv-barre::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 20px; margin-top: -6.5px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+.souv-barre::-moz-range-thumb { box-sizing: border-box; width: 10px; height: 20px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+.souv-rate { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; text-align: center; font-size: 13px; background: var(--raised); color: var(--ink) }
+.souv-cap .souv-immich { flex: none; padding: 6px 0; font-size: 12px; color: var(--ink-2); text-underline-offset: 3px }
+
+.souv-cap { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-size: 12px; min-width: 0 }
+.souv-cap b { font-family: var(--fd); font-weight: 400; font-size: 12px; white-space: nowrap; color: var(--ink) }
+.souv-cap > span:not(.souv-pager) { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
+.souv-pager { margin-left: auto; display: flex; gap: 4px; align-items: center; flex: none }
+.souv-pager button {
+  width: 6px; height: 6px; padding: 0; border: 0; background: var(--ink-3); opacity: .35;
+  /* zone de toucher plus grande que le point */
+  box-sizing: content-box; background-clip: content-box; padding: 6px 2px; margin: -6px 0
+}
+.souv-pager button.on { opacity: 1; background-color: var(--ink) }
+.souv-count { font-family: var(--fd); font-size: 11px; color: var(--ink-3); padding: 0 2px; white-space: nowrap }
+
+/* Hauteur fixe : le cadre change de taille d'une vidéo à l'autre, la flèche reste sous le doigt. */
+/* Flèches sur la photo : la zone de toucher fait 44 px, le carré visible 28 px */
+.souv-arrow {
+  position: absolute; top: 100px; width: 44px; height: 64px; padding: 0; border: 0; background: none;
+  display: grid; place-items: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none
+}
+.souv-arrow.prev { left: 0 }
+.souv-arrow.next { right: 0 }
+.souv-arrow svg {
+  box-sizing: border-box; width: 28px; height: 28px; padding: 5px; fill: none; stroke: currentColor; stroke-width: 2;
+  color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); pointer-events: none
+}
+.souv-arrow:hover svg { background: var(--raised) }
+.souv-arrow:active svg { color: var(--panel); background: var(--ink) }
+.souv-arrow:focus-visible { outline-offset: -3px }
+
+/* Barre pour survoler tout le jour d'un seul geste */
+.souv-scrub { display: block; box-sizing: border-box; width: calc(100% - 24px); height: 28px; margin: -4px 12px 4px; }
+
+/* Les états discrets : sans clé, jour sans souvenir, Immich en panne */
+.souv-quiet .empty { padding: 6px 2px 0; font-size: 12px }
+.souv-help { color: var(--ink-3); font-size: 12px; line-height: 1.5 }
+.souv-help b { display: block; color: var(--ink-2); font-weight: 600; margin-bottom: 4px }
+.souv-help ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px }
+.souv-help code { font: inherit; font-size: 11.5px; color: var(--ink-2); background: var(--raised); border: 1px solid var(--line-2); padding: 0 4px; word-break: break-word }
+
+/* Vue pleine page */
+.souv-full { padding: 20px 24px 32px; display: flex; flex-direction: column; gap: 18px; overflow: auto; min-height: 0 }
+.souv-full-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.souv-full-h .disp { font-size: 15.75px; color: var(--ink); margin-right: auto }
+.souv-year h2 { font-size: 13.65px; font-weight: 400; margin: 0 0 10px; color: var(--ink-2) }
+.souv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-flow: dense; gap: 10px }
+.souv-tile {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep);
+  border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); transition: transform .15s
+}
+.souv-tile:hover { transform: translateY(-1px) }
+.souv-tile.cadre { max-height: calc(100dvh - 260px); grid-column: span 2; grid-row: span 2; align-self: start; transform: none }
+.souv-tile.cadre.debout { grid-row: span 4 }
+
+@media (max-width: 759px) {
+  .souv-full { padding: 14px 16px 24px }
+  .souv-grid { grid-template-columns: repeat(2, 1fr); gap: 8px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .souv-photo, .souv-tile { transition: none }
+}
+/* Sur la Maison, la photo ou la vidéo remplit la taille choisie ; la légende reste toujours visible. */
+.casier > .souv > .souv-stage, .casier > .souv > .souv-stage.cadre { box-sizing: border-box; flex: 1 1 0; min-height: 0; max-height: none; aspect-ratio: auto; padding-bottom: 0 }

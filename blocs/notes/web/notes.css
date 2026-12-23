@@ -1,0 +1,108 @@
+/* Bloc Notes : seulement des jetons du thème (aucune couleur, aucune police à soi). */
+
+/* ---------- Carte de la Maison (maquettes/lagon.html, fenêtre « Notes ») ---------- */
+.nb-pins { display: flex; flex-direction: column; gap: 8px; overflow: hidden }
+.nb-pin {
+  display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--raised);
+  color: inherit; text-decoration: none;
+}
+.nb-pin:hover { border-color: var(--ink-3) }
+.nb-pin b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.nb-pin span {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  color: var(--ink-3); font-size: 12px;
+}
+.nb-toutes {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2);
+  text-decoration: none; border-bottom: 1px solid var(--line-2);
+}
+
+/* ---------- Pleine page : liste à gauche, éditeur à droite ---------- */
+.nb { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; padding: 16px 24px 24px }
+.nb > .pane { min-height: 0 }
+.nb-side { display: flex; flex-direction: column; gap: 0 }
+.nb-outils { display: flex; gap: 8px; padding: 10px 12px; border-bottom: 1.5px dashed var(--line-2) }
+.nb-cherche {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1.5px solid var(--line-2);
+  border-radius: var(--r); background: var(--raised); color: var(--ink-3);
+}
+.nb-cherche:focus-within { border-color: var(--ink-3) }
+.nb-cherche input {
+  flex: 1; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; outline: none; padding: 7px 0;
+}
+.nb-pad { padding: 6px 12px 0 }
+.nb-liste { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; padding: 4px 0 }
+.nb-liste .empty { padding: 12px }
+.nb-item {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; color: inherit; text-decoration: none;
+  border-top: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent); border-left: 3px solid transparent;
+}
+.nb-item:first-child { border-top-color: transparent }
+.nb-item:hover { background: var(--raised) }
+.nb-item[aria-current="page"] { background: var(--raised); border-left-color: var(--ink) }
+.nb-t { display: flex; align-items: center; gap: 6px; min-width: 0 }
+.nb-t b { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.nb-t small { color: var(--ink-3); font-size: 11px; white-space: nowrap }
+.nb-t svg.i { width: 13px; height: 13px; color: var(--ink-2) }
+.nb-x { color: var(--ink-3); font-size: 11.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+
+.nb-vide { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px }
+
+.nb-ed { display: flex; flex-direction: column; gap: 0 }
+.nb-statut { font-size: 11.5px; color: var(--ink-3) }
+.nb-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1.5px dashed var(--line-2) }
+.nb-fin { margin-left: auto }
+.nb-retour { display: none }
+.btn.nb-on { color: var(--ink); background: var(--raised); border-color: var(--ink-3) }
+.nb-lien { gap: 6px }
+.nb-lien a { color: var(--ink); text-decoration: none; font-weight: 600 }
+.nb-lien button { display: grid; place-items: center; background: none; border: 0; padding: 0; color: var(--ink-3) }
+.nb-lien button svg.i { width: 12px; height: 12px }
+.nb-lier { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.nb-lier input {
+  width: 130px; font: inherit; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line-2);
+  border-radius: var(--r); padding: 5px 8px; outline: none;
+}
+.nb-lier input:focus { border-color: var(--ink-3) }
+.nb-alerte {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 12px 0; padding: 8px 10px;
+  border: 1.5px dashed var(--fault); background: var(--fault-wash); color: var(--ink);
+}
+.nb-alerte span { flex: 1; min-width: 12em; font-weight: 600 }
+.nb-texte {
+  flex: 1; min-height: 0; width: 100%; resize: none; border: 0; outline: none; padding: 16px 18px;
+  font: inherit; font-size: 13.5px; line-height: 1.7; color: var(--ink); background: var(--panel);
+  border-radius: 0 0 var(--r) var(--r);
+}
+.nb-texte::placeholder { color: var(--ink-3) }
+
+/* ---------- Panneau : à côté d'une conversation, ou dans la page d'un projet ---------- */
+.nb-panneau { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--panel) }
+.nb-panneau > .pane { flex: 1; min-height: 0; border: 0; box-shadow: none }
+.nb-rang { display: flex; align-items: center; gap: 8px; padding-right: 12px; border-top: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent) }
+.nb-rang:first-child { border-top-color: transparent }
+.nb-rang .nb-item { flex: 1; min-width: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer }
+.nb-rang .nb-item:hover { background: var(--raised) }
+.nb-rang > .btn { flex: none; font-size: 11.5px }
+.nb-donnee { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; background: var(--calm-wash); color: var(--ink); border-bottom: 1.5px solid var(--line) }
+.nb-titre { margin: 14px 12px 6px; font-family: var(--fd); font-weight: 400; font-size: 12.5px; color: var(--ink) }
+
+/* ---------- Téléphone : une seule colonne, gros doigts (maquettes/phone.html) ---------- */
+@media (max-width: 759px) {
+  .nb { display: flex; flex-direction: column; padding: 12px 12px calc(62px + env(safe-area-inset-bottom)); gap: 12px }
+  .nb > .pane { flex: 1 }
+  .nb-ouverte .nb-side, .nb-aucune .nb-vide { display: none }
+  .nb-outils { padding: 10px }
+  .nb-cherche input, .nb-lier input { font-size: 16px; padding: 10px 0 } /* 16 px : Safari ne zoome pas au focus */
+  .nb-lier input { padding: 8px 10px; flex: 1; min-width: 0 }
+  .nb-outils .btn, .nb-barre .btn { min-height: 42px }
+  .nb-item { padding: 12px 10px; min-height: 56px }
+  .nb-rang .nb-item { padding: 12px 10px }
+  .nb-rang > .btn { min-height: 42px }
+  .nb-retour {
+    display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: var(--ink); text-decoration: none;
+    min-height: 42px; padding-right: 6px;
+  }
+  .nb-barre { padding: 6px 10px; gap: 6px }
+  .nb-texte { font-size: 16px; line-height: 1.6; padding: 14px }
+}

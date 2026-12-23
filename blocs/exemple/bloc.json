@@ -1,0 +1,7 @@
+{
+  "name": "exemple",
+  "title": "Exemple",
+  "icon": "spark",
+  "order": 90,
+  "enabled": false
+}

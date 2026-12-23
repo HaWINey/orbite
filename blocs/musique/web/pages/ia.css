@@ -1,0 +1,152 @@
+/* Bloc Musique, l'IA : suggestions, « Fais-moi une playlist », Mix du matin. Seulement des jetons du thème. */
+
+/* ---------- L'attente : des pochettes qui se dessinent une à une ---------- */
+.ia-attente { padding: 6px 24px 10px }
+.ia-tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 10px; max-width: 760px }
+.ia-tuiles .mu-pochette { border-style: dashed; border-color: color-mix(in srgb, var(--line) 35%, transparent); background: repeating-conic-gradient(color-mix(in srgb, var(--line) 9%, transparent) 0 25%, transparent 0 50%) 0 0 / 8px 8px }
+.ia-tuiles .faite, .ia-tuiles .encours { border-style: solid; border-color: var(--line) }
+.ia-tuiles .faite { box-shadow: 2px 2px 0 var(--line) }
+.ia-tuiles .encours .mu-pixels { animation: ia-dessine 1.3s ease-in-out infinite alternate }
+@keyframes ia-dessine { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+.ia-attente p { margin: 16px 0 2px; font-family: var(--fd); font-size: 14.5px; line-height: 1.35 }
+.ia-attente small { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--ink-3); font-size: 12px }
+
+/* ---------- Un titre proposé ---------- */
+.ia-liste { list-style: none; margin: 0; padding: 0 }
+.ia-liste > li { border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 22%, transparent) }
+.ia-liste > li:last-child { border-bottom: 0 }
+.ia-ligne { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.25fr) 112px auto; align-items: center; gap: 0 16px; min-height: 68px; padding: 8px 24px; border-left: 3px solid transparent; padding-left: 21px }
+.ia-ligne:hover { background: var(--raised) }
+.ia-ligne.joue { background: var(--raised); border-left-color: var(--calm) }
+.ia-ligne.joue .ia-tx b { color: var(--calm) }
+.ia-ecouter { position: relative; display: block; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--panel) }
+.ia-ecouter .mu-pochette { width: 100% }
+.ia-ecouter > svg.i { position: absolute; right: 0; bottom: 0; width: 21px; height: 21px; padding: 4px; background: var(--ink); color: var(--panel) }
+.ia-tx { min-width: 0 }
+.ia-tx b { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ia-tx > span { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 11.5px; color: var(--ink-3) }
+.ia-tx > span > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ia-raison { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty }
+.ia-ou { grid-column: 4; display: flex; align-items: center; gap: 5px; font-style: normal; font-size: 11.5px; color: var(--ink-3); white-space: nowrap }
+.ia-ou svg.i { width: 13px; height: 13px }
+.ia-ou.cat { color: var(--ink) }
+.ia-gestes { grid-column: 5; display: flex; justify-content: flex-end; gap: 8px }
+.ia-gestes .mu-ic { width: 44px; height: 44px }
+
+/* ---------- Dans le même esprit ---------- */
+.ia-esprit { margin-top: 20px; border-top: 1.5px solid var(--line) }
+.ia-esprit .ia-liste > li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .24s ease-out, opacity .18s ease-out, transform .24s ease-out }
+.ia-esprit .ia-liste > li > div { min-height: 0; overflow: hidden }
+.ia-esprit .ia-liste > li.part { grid-template-rows: 0fr; opacity: 0; border-bottom-color: transparent; pointer-events: none }
+.ia-esprit .ia-liste > li.garde { transform: translateY(-14px) }
+.ia-esprit .ia-liste > li.passe { transform: translateX(-28px) }
+.ia-note { display: flex; align-items: center; gap: 8px; margin: 0 24px 8px; font-size: 12px; color: var(--ink-3) }
+.ia-note svg.i { flex: none; width: 14px; height: 14px }
+.ia-encore { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 24px 4px }
+.ia-encore p { margin: 0; color: var(--ink-2) }
+
+/* ---------- « Fais-moi une playlist » ---------- */
+.ia-page { padding: 26px 0 0 }
+.ia-tete { padding: 0 24px 20px }
+.ia-tete h1 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 34px; line-height: 1.12; text-wrap: balance }
+.ia-tete > p:not(.mu-rate) { margin: 10px 0 0; color: var(--ink-2); max-width: 60ch }
+.ia-tete blockquote { margin: 10px 0 16px; max-width: 62ch; color: var(--ink-2); overflow-wrap: anywhere }
+.ia-tete blockquote::before { content: "« " }
+.ia-tete blockquote::after { content: " »" }
+.ia-form { max-width: 720px; padding: 0 24px }
+.ia-form textarea { min-height: 88px; font-size: 14px; line-height: 1.5 }
+.ia-form .ia-note { margin: 14px 0 0 }
+.ia-essaie { display: block; margin-top: 24px; font-size: 12px; color: var(--ink-2) }
+.ia-reste { display: block; margin: -8px 0 10px; color: var(--ink-3); font-size: 11.5px }
+.ia-exemples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }
+.ia-exemples .chip { font: inherit; font-size: 12px; text-align: left; min-height: 32px; border-radius: 0 }
+.ia-exemples .chip:hover { color: var(--ink); background: var(--raised) }
+.ia-exemples .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.mu-bilan.ia-bilan { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; margin-bottom: 16px }
+.ia-page > .ia-liste { border-top: 1.5px solid var(--line) }
+.ia-page > .ia-liste > li { content-visibility: auto; contain-intrinsic-size: auto 70px }
+
+.ia-porte { display: flex; align-items: center; gap: 14px; margin: 20px 24px 0; padding: 11px 16px; min-height: 58px; color: var(--ink); border: 1.5px solid var(--line); background: var(--raised); box-shadow: 2px 2px 0 var(--line) }
+.ia-porte:hover { background: var(--panel) }
+.ia-porte > svg.i { flex: none; width: 19px; height: 19px }
+.ia-porte > span { flex: 1; min-width: 0 }
+.ia-porte b { display: block; font-family: var(--fd); font-weight: 400; font-size: 14.5px; line-height: 1.3 }
+.ia-porte small { display: block; font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+/* ---------- Le Mix du matin ---------- */
+.ia-mix { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 22px; min-height: 148px; padding: 18px 28px; border-bottom: 1.5px solid var(--line); background: linear-gradient(90deg, var(--raised), var(--panel)) }
+.ia-mix .mu-pochette { width: 112px; box-shadow: 3px 3px 0 var(--line) }
+.ia-mix h2 { margin: 3px 0 5px; font-family: var(--fd); font-weight: 400; font-size: 25px; line-height: 1.15; overflow-wrap: anywhere }
+.ia-mix h2 a { color: inherit }
+.ia-mix p { margin: 0; max-width: 62ch; color: var(--ink-2); text-wrap: pretty }
+.ia-mix .ia-mix-tx > .btn { margin-top: 10px }
+.mu-hero p .ia-mot { flex-basis: 100%; padding-right: max(0px, 100% - 60ch); margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: var(--ink); text-wrap: pretty }
+.ia-maison { display: flex; align-items: center; gap: 8px; margin: 2px 0 12px }
+.ia-maison > a { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none }
+.ia-maison .mu-pochette { width: 48px }
+.ia-maison a > span:last-child { min-width: 0 }
+.ia-maison small, .ia-maison b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ia-maison small { font-size: 11.5px; color: var(--ink-3) }
+.mu-maison .ia-maison .btn { flex: none; width: 44px; height: 44px; padding: 0 }
+.ia-maison.apres { margin: 12px 0 }
+
+@media (max-width: 1180px) and (min-width: 760px) {
+  .ia-ligne { grid-template-columns: 48px minmax(0, 1fr) 112px auto; row-gap: 4px }
+  .ia-raison { grid-column: 2 / -1; grid-row: 2 }
+  .ia-ou { grid-column: 3 }
+  .ia-gestes { grid-column: 4 }
+  .ia-mix { grid-template-columns: 112px minmax(0, 1fr) }
+  .ia-mix > .btns { grid-column: 2 }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 759px) {
+  .ia-attente { padding-inline: 16px }
+  .ia-tuiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px }
+  .ia-page .ia-tuiles { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+
+  .ia-ligne { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 16px 12px 13px }
+  .ia-ecouter { width: 52px; height: 52px }
+  .ia-ecouter > svg.i { width: 23px; height: 23px }
+  .ia-tx b { font-size: 13.5px }
+  .ia-ou { grid-column: 3; grid-row: 1; font-size: 11px }
+  .ia-raison { grid-column: 1 / -1; margin-top: 8px; font-size: 12.5px }
+  .ia-gestes { grid-column: 1 / -1; margin-top: 10px }
+  .ia-gestes .btn { flex: 1; min-height: 44px }
+  .ia-ligne:hover { background: none }
+  .ia-ligne.joue:hover { background: var(--raised) }
+  /* Un seul geste (retirer) : il tient à côté du titre, l'état passe sous la raison. */
+  .ia-page .ia-ligne { grid-template-columns: 52px minmax(0, 1fr) 44px; padding-right: 6px }
+  .ia-page .ia-gestes { grid-column: 3; grid-row: 1; margin: 0 }
+  .ia-page .ia-raison { grid-column: 2 / -1; margin-top: 4px; padding-right: 10px }
+  .ia-page .ia-ou { grid-column: 2; grid-row: 3; margin-top: 5px }
+  .ia-note { margin-inline: 16px }
+  .ia-encore { padding: 14px 16px 4px }
+  .ia-encore .btn { width: 100%; min-height: 46px }
+
+  .ia-page { padding-top: 18px }
+  .ia-tete { padding: 0 16px 16px }
+  .ia-tete h1 { font-size: 26px }
+  .ia-tete .mu-renomme { text-align: left }
+  .ia-tete .btns .btn, .ia-form .btns .btn { flex: 1 1 40%; min-height: 46px }
+  .ia-tete .btns .btn.mu-fort, .ia-tete .btns .btn.ghost, .ia-form .btns .btn.mu-fort { flex-basis: 100% }
+  .ia-tete .btns .btn { white-space: nowrap }
+  .ia-tete .btns .btn.ia-tout { flex-basis: 58% }
+  .ia-tete .btns .btn:has(+ .ia-tout) { flex-basis: 30% }
+  .ia-form { padding: 0 16px }
+  .ia-form textarea { font-size: 16px } /* 16 px : Safari ne zoome pas au focus */
+  .ia-exemples .chip { min-height: 44px; padding: 6px 12px }
+  .mu-bilan.ia-bilan { max-width: none }
+  .ia-porte { margin: 16px 16px 0 }
+
+  .ia-mix { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 16px; padding: 16px; min-height: 0 }
+  .ia-mix .mu-pochette { width: 84px }
+  .ia-mix h2 { font-size: 19px }
+  .ia-mix > a { align-self: start }
+  .ia-mix p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden }
+  .ia-mix > .btns { grid-column: 1 / -1; flex-wrap: nowrap }
+  .ia-mix > .btns .btn { flex: 1; white-space: nowrap; min-height: 44px }
+  .mu-hero p .ia-mot { padding: 0; font-size: 13px }
+  .mu-hero .btns > .ia-radio { flex-basis: 30% }
+  .mu-hero .btns > .ia-radio ~ .btn.ghost { flex-basis: 50% }
+}

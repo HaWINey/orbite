@@ -1,0 +1,38 @@
+/* Le texte de Claude mis en page (Markdown.tsx) : seulement les jetons du thème. */
+.cl-md { color: var(--ink-2); font-size: 13px; line-height: 1.7; min-width: 0; overflow-wrap: anywhere }
+.cl-md > :first-child { margin-top: 0 }
+.cl-md > :last-child { margin-bottom: 0 }
+.cl-md p { margin: 0 0 10px }
+.cl-md strong, .cl-md b { color: var(--ink) }
+.cl-md a { color: var(--ink); text-underline-offset: 2px }
+.cl-md h1, .cl-md h2, .cl-md h3, .cl-md h4 { font-family: var(--fd); font-weight: 400; color: var(--ink); margin: 14px 0 8px; line-height: 1.3 }
+.cl-md h1 { font-size: 17px } .cl-md h2 { font-size: 15px } .cl-md h3, .cl-md h4 { font-size: 13px }
+.cl-md ul, .cl-md ol { margin: 0 0 10px; padding-left: 22px }
+.cl-md li { margin: 2px 0 }
+.cl-md blockquote { margin: 0 0 10px; padding: 2px 12px; border-left: 3px solid var(--line-2); color: var(--ink-3) }
+.cl-md hr { border: 0; border-top: 1.5px dashed var(--line-2); margin: 14px 0 }
+.cl-md :not(pre) > code { font: inherit; font-size: 12px; color: var(--ink); background: var(--raised); padding: 0 4px; border: 1px solid var(--line-2) }
+.cl-md table { border-collapse: collapse; margin: 0 0 12px; font-size: 12px; display: block; overflow-x: auto; max-width: 100% }
+.cl-md th, .cl-md td { border: 1.5px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top }
+.cl-md th { background: var(--raised); color: var(--ink); font-weight: 700 }
+.cl-md tr:nth-child(even) td { background: var(--raised) }
+.cl-md img { max-width: 100% }
+.cl-code { position: relative; margin: 0 0 12px; padding: 10px 12px; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); font: inherit; font-size: 12px; line-height: 1.65; overflow-x: auto; color: var(--ink) }
+.cl-code[data-lang]::before { content: attr(data-lang); position: absolute; top: 2px; right: 8px; font-size: 10px; color: var(--ink-3) }
+.cl-src { margin: 0 0 12px; font-size: 12px }
+.cl-src summary { cursor: pointer; color: var(--ink-3) }
+.cl-mermaid.ok, .cl-chart { margin: 0 0 12px; padding: 10px; border: 1.5px solid var(--line); background: var(--panel); box-shadow: 2px 2px 0 var(--line); overflow-x: auto }
+.cl-mermaid.ok svg { max-width: 100%; height: auto }
+.cl-chart { width: 100%; min-height: 60px }
+.cl-chart.err { color: var(--ink-3); font-size: 12px }
+
+/* Code coloré : jetons du thème */
+/* Jetons lisibles à tous les moments de la journée (--deep et --sky-2 s'assombrissent le soir). */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-type, .hljs-meta .hljs-keyword { color: var(--ink); font-weight: 700 }
+.hljs-string, .hljs-regexp, .hljs-template-string, .hljs-addition { color: var(--calm) }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: var(--caution) }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--ink-3); font-style: italic }
+.hljs-title, .hljs-section, .hljs-function .hljs-title, .hljs-title.function_ { color: var(--ink); text-decoration: underline dotted var(--ink-3) }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-params, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: var(--ink-2) }
+.hljs-deletion { color: var(--fault) }
+.hljs-emphasis { font-style: italic } .hljs-strong { font-weight: 700 }

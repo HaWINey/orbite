@@ -1,0 +1,244 @@
+/* Le lecteur du bloc Musique. Le langage du lecteur vidéo des Souvenirs : boutons carrés, barre en pixels, étiquettes en --fd. */
+.musl-pochette { display: block; position: relative; overflow: hidden; background: var(--raised) }
+.musl-pochette img { display: block; width: 100%; height: 100%; object-fit: cover }
+
+/* ---------- Boutons et barres ---------- */
+.musl-b { position: relative; flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--ink-2); touch-action: manipulation }
+.musl-b svg.i { width: 20px; height: 20px }
+.musl-b:hover { background: var(--raised); color: var(--ink) }
+.musl-b:active { background: var(--ink); color: var(--panel) }
+.musl-b:focus-visible { outline-offset: -3px }
+.musl-b.on { color: var(--calm) }
+.musl-b.on:active { color: var(--panel) }
+/* Un point sous le bouton : l'état actif ne tient pas qu'à la couleur */
+.musl-b.on:not(.musl-coeur)::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 2px); width: 4px; height: 4px; background: currentColor }
+.musl-lire { color: var(--panel); background: var(--ink); box-shadow: 2px 2px 0 var(--line); border: 1.5px solid var(--line) }
+.musl-lire:hover { color: var(--panel); background: var(--ink-2) }
+.musl-lire:active { transform: translate(1px, 1px); box-shadow: none }
+.musl-lire.charge svg { animation: musl-attend .8s steps(2) infinite }
+@keyframes musl-attend { 50% { opacity: .25 } }
+
+.musl-barre { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y }
+.musl-barre:disabled { cursor: default }
+.musl-barre::-webkit-slider-runnable-track {
+  height: 10px; box-sizing: border-box; border: 1.5px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--panel) 4px 6px), linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised)
+}
+.musl-barre::-moz-range-track {
+  height: 10px; box-sizing: border-box; border: 1.5px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--panel) 4px 6px), linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised)
+}
+.musl-barre::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 20px; margin-top: -6.5px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+.musl-barre::-moz-range-thumb { box-sizing: border-box; width: 10px; height: 20px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+.musl-temps { flex: none; font-family: var(--fd); font-size: 11px; color: var(--ink-2); white-space: nowrap }
+.musl-avance { display: flex; align-items: center; gap: 12px }
+.musl-avance .musl-temps { min-width: 34px }
+.musl-avance .musl-temps:last-child { text-align: right }
+.musl-volume { display: flex; align-items: center; gap: 4px }
+
+/* La qualité : pleine = remplie, le reste = au contour ; YouTube est pointillé, il attend mieux. */
+.musl-q { display: inline-flex; align-items: center; font-family: var(--fd); font-size: 11px; line-height: 1; padding: 5px 7px; border: 1.5px solid var(--line); background: none; color: var(--ink-2); white-space: nowrap }
+.musl-q.flac { background: var(--ink); color: var(--panel) }
+.musl-q.youtube, .musl-q.extrait { border-style: dashed }
+.musl-q.youtube { color: var(--caution); border-color: var(--caution) }
+
+/* ---------- Plein écran ---------- */
+.musl {
+  position: relative; isolation: isolate; min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); gap: 48px;
+  height: 100%; padding: 32px 48px; overflow: hidden; background: linear-gradient(180deg, var(--hero), var(--ground) 70%)
+}
+.musl-ambiance { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .2; image-rendering: auto; -webkit-mask-image: linear-gradient(115deg, var(--ink), transparent 72%); mask-image: linear-gradient(115deg, var(--ink), transparent 72%) }
+.musl-gauche { min-width: 0; min-height: 0; display: grid; place-items: center; container-type: size }
+.musl-scene { display: block; position: relative; width: min(100cqw, 100cqh, 720px); aspect-ratio: 1 }
+.musl-change { position: absolute; inset: 0; padding: 0; border: 0; background: none; touch-action: manipulation }
+.musl-change:focus-visible { outline-offset: 4px }
+
+.musl-cote { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px }
+.musl-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.musl-tete .musl-q { min-height: 32px; padding: 0 10px }
+.musl-vues { display: flex; border: 1.5px solid var(--line); background: var(--panel) }
+.musl-vues button { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; background: none; font-family: var(--fd); font-size: 11px; color: var(--ink-2) }
+.musl-vparoles { margin-right: auto }
+.musl-vues button + button { border-left: 1.5px solid var(--line) }
+.musl-vues button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.musl-nom { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px }
+.musl-mots { flex: 1; min-width: 0 }
+.musl-titre {
+  margin: 0; font-family: var(--fd); font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; padding-top: 5px; overflow-wrap: anywhere; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; animation: musl-arrive .18s ease-out
+}
+@keyframes musl-arrive { from { opacity: 0 } }
+.musl-mots p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2 }
+.musl-mots a { text-decoration: none }
+.musl-mots a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+.musl-commandes { display: flex; align-items: center; justify-content: space-between }
+.musl-commandes .musl-b { width: 52px; height: 52px }
+.musl-commandes .musl-b svg.i { width: 24px; height: 24px }
+.musl-commandes .musl-lire { width: 68px; height: 60px }
+.musl-commandes .musl-lire svg.i { width: 30px; height: 30px }
+.musl-erreur { margin: 0; color: var(--fault); font-weight: 600 }
+.musl-attente { position: relative; overflow: hidden; padding: 10px 12px; border: 1.5px dashed var(--line); background: var(--panel) }
+.musl-attente b, .musl-attente span { display: block }
+.musl-attente span { font-size: 11.5px; color: var(--ink-3) }
+.musl-attente i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--calm); transform-origin: left; transition: transform .4s ease-out }
+
+.musl-vide { align-items: center }
+.musl-vide .musl-scene { width: min(100%, 620px, calc(100dvh - 160px)); justify-self: center }
+.musl-vide .musl-cote { gap: 14px }
+.musl-vide .btn { min-height: 44px }
+.musl-vide p { margin: 0; color: var(--ink-2) }
+
+/* ---------- La file ---------- */
+.musl-file { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 6px; border: 1.5px solid var(--line); background: var(--panel); box-shadow: 2px 2px 0 var(--line) }
+.musl-file header { flex: none; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 0 0 10px; border-bottom: 1.5px solid var(--line); background: repeating-linear-gradient(180deg, var(--stripe) 0 1px, var(--panel) 1px 3px) }
+.musl-file h3 { margin: 0; padding: 0 8px; font-family: var(--fd); font-weight: 400; font-size: 13px; background: var(--title-bg); color: var(--title-ink); white-space: nowrap }
+.musl-dou { min-width: 0; padding: 0 6px; font-size: 11.5px; color: var(--ink-3); background: var(--panel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.musl-vider { position: relative; margin-left: auto; align-self: stretch; padding: 0 12px; border: 0; border-left: 1.5px solid var(--line); background: var(--panel); font-size: 11.5px; font-weight: 600; color: var(--ink-2) }
+.musl-vider::before { content: ""; position: absolute; inset: -8px 0 -6px }
+.musl-vider:hover { background: var(--raised) }
+.musl-file ol { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; position: relative }
+.musl-file li { position: relative; display: flex; align-items: center; height: 56px; background: var(--panel) }
+.musl-file li + li::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; border-top: 1.5px dashed color-mix(in srgb, var(--line) 22%, transparent) }
+.musl-file .tenu li { transition: transform .14s; user-select: none; -webkit-user-select: none }
+.musl-file .tenu .moi { z-index: 2; transition: none; background: var(--raised); outline: 1.5px solid var(--line); outline-offset: -1.5px; box-shadow: 3px 3px 0 var(--line) }
+.musl-choix { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 10px; padding: 0 0 0 10px; border: 0; background: none; text-align: left }
+.musl-choix .musl-pochette { flex: none; width: 38px; height: 38px; border: 1.5px solid var(--line) }
+.musl-choix:focus-visible, .musl-poignee:focus-visible { outline-offset: -3px }
+.musl-file li:hover { background: var(--raised) }
+.musl-choix .tx, .musl-ouvrir .tx { flex: 1; min-width: 0 }
+.musl-choix b, .musl-choix .tx span, .musl-ouvrir b, .musl-ouvrir .tx span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.musl-choix .tx span, .musl-ouvrir .tx span { font-size: 11.5px; color: var(--ink-3) }
+.musl-choix .musl-temps { color: var(--ink-3) }
+.musl-ote svg.i { width: 15px; height: 15px }
+.musl-file .musl-ote { width: 36px; color: var(--ink-3) }
+.musl-poignee { flex: none; width: 44px; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--ink-3); cursor: grab; touch-action: none }
+.musl-poignee:active { cursor: grabbing; color: var(--ink) }
+.musl-plus { flex: none; min-height: 44px; border: 0; border-top: 1.5px solid var(--line); background: var(--raised); font-weight: 600 }
+.musl-total { flex: none; margin: 0; padding: 6px 10px; border-top: 1.5px solid var(--line); font-size: 11.5px; color: var(--ink-3) }
+.musl-rien { margin: 0; padding: 16px 12px; color: var(--ink-3) }
+
+/* ---------- La platine ---------- */
+.musl-platine {
+  position: absolute; inset: 0; display: block; overflow: hidden; border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line);
+  background: radial-gradient(color-mix(in srgb, var(--line) 16%, transparent) 1px, transparent 1.5px) 0 0 / 8px 8px, var(--panel)
+}
+.musl-plateau { position: absolute; left: 3%; top: 10%; width: 80%; height: 80%; background: repeating-conic-gradient(var(--rim) 0 1.5deg, var(--rim-2) 1.5deg 3deg) }
+.musl-plateau::after { content: ""; position: absolute; inset: 1.4%; clip-path: inherit; background: repeating-radial-gradient(circle, transparent 0 7px, color-mix(in srgb, var(--mid) 26%, transparent) 7px 9px), var(--raised) }
+.musl-axe { position: absolute; left: 42.4%; top: 49.4%; width: 1.2%; height: 1.2%; background: var(--ink) }
+.musl-disque { position: absolute; left: 5%; top: 12%; width: 76%; height: 76%; display: block }
+.musl-disque > canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.musl-tourne { position: absolute; inset: 0; will-change: transform }
+.musl-lueurs { inset: 2.5%; border-radius: 50%; opacity: .1; background: conic-gradient(from 20deg, transparent 0 8%, var(--foam) 10%, transparent 13% 41%, var(--light) 44%, transparent 47% 70%, var(--foam) 71%, transparent 73%) }
+.musl-etiquette { position: absolute; inset: 27%; display: block; background: var(--night) }
+.musl-etiquette .musl-pochette { width: 100%; height: 100% }
+.musl-trou { position: absolute; inset: 48.6%; background: var(--ground) }
+.musl-disque.sort { animation: musl-sort .24s cubic-bezier(.5, 0, .9, .4) forwards }
+.musl-disque.entre { animation: musl-entre .34s cubic-bezier(.15, .7, .3, 1) .12s backwards }
+@keyframes musl-sort { 25% { transform: translateY(-3%) scale(1.03) } to { transform: translate(-118%, -16%) rotate(-28deg) scale(1.03) } }
+@keyframes musl-entre { from { transform: translate(24%, -122%) rotate(16deg) scale(1.05) } 78% { transform: translateY(-2%) scale(1.03) } to { transform: none } }
+
+.musl-socle, .musl-bras { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+.musl-socle { fill: var(--ink) }
+.musl-socle .clair { fill: var(--raised) }
+.musl-bras {
+  transform-origin: 88% 15%; transform: rotate(var(--angle));
+  transition: transform .85s cubic-bezier(.45, 0, .2, 1), filter .3s ease .7s; filter: drop-shadow(1px 2px 0 var(--scrim))
+}
+.musl-bras.leve { filter: drop-shadow(7px 10px 0 var(--scrim)); transition: transform .7s cubic-bezier(.45, 0, .2, 1) .12s, filter .22s ease }
+.musl-bras .tube { fill: var(--foam); stroke: var(--line); stroke-width: .45 }
+.musl-bras .fonce { fill: var(--ink-2); stroke: var(--line); stroke-width: .45 }
+.musl-bras .pointe { fill: var(--sun); stroke: var(--line); stroke-width: .3 }
+.musl-reglages { position: absolute; right: 4%; bottom: 4%; display: flex; align-items: center; gap: 7px; font-family: var(--fd); font-size: 13px; color: var(--ink-2) }
+.musl-reglages i { width: 8px; height: 8px; border: 1.5px solid var(--line); background: var(--raised) }
+.musl-reglages i.on { background: var(--calm) }
+
+/* ---------- La pochette seule ---------- */
+.musl-tapis { position: absolute; inset: 0 -16px -8px; overflow: hidden }
+.musl-tapis > * { position: absolute; inset: 0 16px 8px }
+.musl-place { display: block; transform: translate3d(calc(var(--d) * (100% + 32px) + var(--dx, 0px)), 0, 0); transition: transform .3s var(--course, cubic-bezier(.25, .6, .35, 1)); will-change: transform }
+.musl-tapis.tire .musl-place { transition: none }
+.musl-tapis .musl-pochette { height: 100%; border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line) }
+@media (prefers-reduced-motion: reduce) { .musl-place { transition: none } }
+
+/* ---------- Le visualiseur ---------- */
+.musl-visu { position: absolute; inset: 0; display: block; border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); background: var(--sky-2); overflow: hidden }
+.musl-visu canvas { width: 100%; height: 100% }
+.musl-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 4px 8px; font-size: 11.5px; color: var(--ink-2); background: var(--panel); border: 1.5px solid var(--line); white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis }
+
+/* ---------- Mini-lecteur ---------- */
+/* Le quai rapetisse par le haut : la bande, collée au bas, descend hors de l'écran. */
+.musl-quai.part { overflow: hidden; pointer-events: none; animation: musl-part .26s ease-in forwards }
+@keyframes musl-part { from { height: 64px } to { height: 0 } }
+.musl-mini { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; height: 64px; padding: 3px 24px 0; background: var(--panel); color: var(--ink); border-top: 1.5px solid var(--line) }
+.musl-fil { position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--ink); transform-origin: left }
+.musl-course { display: none }
+@media (hover: hover) and (min-width: 760px) {
+  .musl-fil { display: none }
+  .musl-course { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: -9px; height: 20px }
+  .musl-course input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 100%; margin: 0; background: none; cursor: pointer }
+  .musl-course input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised); border-block: 1.5px solid var(--line) }
+  .musl-course input::-moz-range-track { height: 6px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--raised); border-block: 1.5px solid var(--line) }
+  .musl-course input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 10px; height: 18px; margin-top: -7.5px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+  .musl-course input::-moz-range-thumb { box-sizing: border-box; width: 10px; height: 18px; border: 1.5px solid var(--line); border-radius: 0; background: var(--ink) }
+  .musl-course:hover input::-webkit-slider-runnable-track { height: 12px }
+  .musl-course:hover input::-moz-range-track { height: 12px }
+  .musl-course:hover input::-webkit-slider-thumb { margin-top: -4.5px }
+  .musl-course .musl-temps { position: absolute; bottom: 100%; transform: translateX(-50%); padding: 4px 7px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); pointer-events: none }
+}
+.musl-ouvrir { display: flex; align-items: center; gap: 12px; min-width: 0; height: 100%; text-decoration: none; justify-self: start; max-width: 100%; padding-right: 8px }
+.musl-ouvrir:focus-visible { outline-offset: -3px }
+.musl-ouvrir:hover b { text-decoration: underline; text-underline-offset: 3px }
+.musl-petit { position: relative; flex: none; display: block; width: 48px; height: 48px }
+.musl-petit .musl-disque { inset: 0; width: 100%; height: 100% }
+.musl-petit .musl-etiquette { inset: 20% }
+.musl-petit .musl-trou { inset: 45% }
+.musl-minivisu { flex: none; width: 70px; height: 32px }
+.musl-ouvrir .musl-erreur { color: var(--fault) }
+.musl-mc { display: flex; align-items: center; gap: 4px }
+.musl-mc .large { display: contents }
+.musl-mc .musl-lire { margin: 0 6px }
+.musl-md { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0 }
+.musl-md .musl-volume { width: 150px }
+.musl-mini .musl-barre { height: 44px }
+
+@media (max-width: 1100px) {
+  .musl { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 28px; padding: 24px }
+  .musl-md .musl-volume { display: none }
+}
+@media (max-width: 759px) {
+  /* De côté, le doigt change de chanson (glisse.ts) ; la page garde le haut et le bas. */
+  .musl, .musl-change, .musl-mini { touch-action: pan-y }
+  .musl { display: flex; flex-direction: column; height: auto; gap: 14px; padding: 14px 16px 20px }
+  /* La page défile d'un bloc : rien ne s'écrase pour tenir dans l'écran */
+  .sess > .musl { flex: 1 0 auto }
+  .musl-gauche, .musl-cote, .musl-cote > * { flex: none }
+  .musl-ambiance { height: 560px; -webkit-mask-image: linear-gradient(var(--ink), transparent); mask-image: linear-gradient(var(--ink), transparent) }
+  .musl-gauche { container-type: normal; display: block }
+  .musl-scene, .musl-vide .musl-scene { width: min(100%, 52dvh); margin: 0 auto }
+  .musl-cote { gap: 6px }
+  .musl-nom { margin-top: 6px }
+  .musl-titre { font-size: 23px; -webkit-line-clamp: 2 }
+  .musl-tete .musl-q, .musl-vues button { height: 44px }
+  .musl-vues button { min-width: 40px; justify-content: center; padding: 0 8px; gap: 5px }
+  /* Trois vues : seule celle qu'on regarde garde son nom */
+  .musl-vues button[aria-pressed="false"] span { display: none }
+  .musl-tete .musl-q { padding: 0 8px }
+  .musl-cote > .musl-volume { display: none }
+  .musl-commandes .musl-b { width: 56px; height: 56px }
+  .musl-commandes .musl-lire { width: 72px; height: 60px }
+  .musl-file { margin-top: 12px; flex: none }
+  .musl-file ol { overflow: visible }
+  .musl-file header { min-height: 36px }
+  .musl-file .musl-ote { width: 44px }
+  .musl-choix .musl-temps { display: none }
+  .musl-reglages { font-size: 11px }
+
+  /* L'ombre pleine comble le jour entre la bande et les onglets */
+  .musl-quai { box-shadow: 0 12px 0 var(--panel) }
+  .musl-mini { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; height: 60px; padding: 3px 8px 0 12px }
+  .musl-ouvrir { justify-self: stretch; gap: 10px; padding-right: 0 }
+  .musl-petit { width: 44px; height: 44px }
+  .musl-minivisu { width: 35px; height: 24px }
+  .musl-mc .large, .musl-md { display: none }
+  .musl-mc .musl-lire { margin: 0 }
+}

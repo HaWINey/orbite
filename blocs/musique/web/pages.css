@@ -1,0 +1,552 @@
+/* Bloc Musique, les pages : seulement des jetons du thème (aucune couleur, aucune police à soi). */
+
+/* ---------- Deux fenêtres : le menu, la page ---------- */
+.mu { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 16px; padding: 16px 24px 18px }
+.mu-nav, .mu-page { min-width: 0; min-height: 0; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line) }
+.mu-page { position: relative; display: flex; flex-direction: column; overflow: hidden }
+.mu-nav { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.mu a { text-decoration: none }
+
+.mu-liens { padding: 8px 0 }
+.mu-liens a { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 13px; color: var(--ink-2); border-left: 3px solid transparent; font-weight: 500 }
+.mu-liens a:hover { color: var(--ink); background: var(--raised) }
+.mu-liens a[aria-current] { color: var(--ink); font-weight: 700; background: var(--raised); border-left-color: var(--ink) }
+.mu-liens svg.i { width: 17px; height: 17px }
+.mu-liens small { margin-left: auto; min-width: 20px; padding: 0 5px; text-align: center; font-size: 11px; font-weight: 700; background: var(--ink); color: var(--panel) }
+.mu-mes { border-top: 1.5px dashed color-mix(in srgb, var(--line) 40%, transparent); padding: 12px 0 10px }
+.mu-mes h2 { margin: 0 16px 6px; font-size: 12px; font-weight: 400; color: var(--ink-3) }
+.mu-mes a { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 13px; border-left: 3px solid transparent; color: var(--ink-2) }
+.mu-mes a:hover { background: var(--raised); color: var(--ink) }
+.mu-mes a[aria-current] { background: var(--raised); border-left-color: var(--ink); color: var(--ink); font-weight: 700 }
+.mu-mes a > span:nth-child(2) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-mes small { color: var(--ink-3); font-size: 11px }
+.mu-mes .mu-pochette.mini { width: 30px; height: 30px }
+
+.mu-corps { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) }
+.mu-corps.lettres { grid-template-columns: minmax(0, 1fr) 30px }
+.mu-defile { flex: 1; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: 28px; scroll-padding-top: 30px; overflow-anchor: none }
+.mu-long { position: relative }
+
+/* ---------- Boutons ---------- */
+.mu .btn, .mu-maison .btn { text-decoration: none; min-height: 34px }
+.mu .btn svg.i, .mu-maison .btn svg.i { width: 16px; height: 16px }
+.btn.mu-fort { background: var(--ink); border-color: var(--ink); color: var(--panel) }
+.btn.mu-fort:hover { filter: none; background: var(--ink-2) }
+.mu-ic { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--ink-3) }
+.mu-ic:hover { color: var(--ink) }
+.mu-ic:disabled { opacity: .3; cursor: default }
+.mu-lien, .mu-entete > a { padding: 2px 0; border: 0; border-bottom: 1px solid var(--line-2); background: none; font-size: 12px; color: var(--ink-2) }
+.mu-lien:hover, .mu-entete > a:hover { color: var(--ink) }
+.mu-seg { display: flex; border: 1.5px solid var(--line) }
+.mu-seg button { font: inherit; font-size: 12px; color: var(--ink-2); background: var(--panel); border: 0; padding: 0 11px; min-height: 31px }
+.mu-seg button + button { border-left: 1.5px solid var(--line) }
+.mu-seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+
+/* ---------- Pochettes ---------- */
+.mu-pochette { position: relative; display: block; flex: none; aspect-ratio: 1; overflow: hidden; border: 1.5px solid var(--line); background: var(--raised) }
+.mu-pochette img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .18s }
+.mu-pochette img.vue { opacity: 1 }
+.mu-pixels { display: block; width: 100%; height: 100% }
+.mu-pochette.mini { width: 40px; height: 40px; border-width: 1px }
+.mu-pochette.vide { border-style: dashed; background: none; opacity: .6 }
+.mu-pochette.grande { width: 232px; box-shadow: 4px 4px 0 var(--line) }
+
+/* ---------- Étagères et grilles ---------- */
+.mu-section { padding: 22px 0 0 }
+.mu-entete { display: flex; align-items: center; gap: 12px; padding: 0 24px; margin-bottom: 12px; min-height: 28px }
+.mu-entete h2 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 16.8px; line-height: 1.2 }
+.mu-entete > a, .mu-entete > .mu-lien, .mu-entete > .mu-fleches { margin-left: auto }
+.mu-entete > .mu-fleches + a { margin-left: 0 }
+.mu-fleches { display: flex }
+.mu-fleches .mu-ic { width: 28px; height: 28px }
+.mu-compte { color: var(--ink-3); font-size: 12px }
+.mu-etagere {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 158px; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  padding: 3px 24px 6px; scroll-padding: 0 24px; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.mu-etagere::-webkit-scrollbar { display: none }
+.mu-etagere > * { scroll-snap-align: start }
+.mu-grille { margin: 20px 24px 0 }
+.mu-cases { display: grid; gap: 0 20px }
+
+.mu-carte { position: relative; min-width: 0 }
+.mu-carte > a { display: block; color: inherit }
+.mu-carte .mu-pochette { width: 100%; box-shadow: 2px 2px 0 var(--line); margin-bottom: 9px; transition: transform .12s, box-shadow .12s }
+.mu-carte b { display: block; font-weight: 700; font-size: 12.5px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-carte > a > span:last-child { display: block; color: var(--ink-3); font-size: 11.5px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-carte:hover .mu-pochette { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--line) }
+.mu-carte-lire {
+  position: absolute; right: 8px; top: 0; width: 38px; height: 38px; margin-top: calc(100% - 46px); display: grid; place-items: center; padding: 0;
+  background: var(--ink); color: var(--panel); border: 1.5px solid var(--panel); opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s;
+}
+.mu-carte-lire svg.i { width: 18px; height: 18px }
+.mu-carte:hover .mu-carte-lire, .mu-carte-lire:focus-visible { opacity: 1; transform: none }
+/* Les artistes : les coins coupés en marches, comme un rond dessiné en pixels. */
+.mu-carte.rond .mu-pochette, .mu-hero.rond .mu-pochette.grande {
+  --m: 6.25%;
+  border: 0; box-shadow: none;
+  clip-path: polygon(
+    calc(3 * var(--m)) 0, calc(100% - 3 * var(--m)) 0, calc(100% - 3 * var(--m)) var(--m), calc(100% - 2 * var(--m)) var(--m), calc(100% - 2 * var(--m)) calc(2 * var(--m)), calc(100% - var(--m)) calc(2 * var(--m)), calc(100% - var(--m)) calc(3 * var(--m)), 100% calc(3 * var(--m)),
+    100% calc(100% - 3 * var(--m)), calc(100% - var(--m)) calc(100% - 3 * var(--m)), calc(100% - var(--m)) calc(100% - 2 * var(--m)), calc(100% - 2 * var(--m)) calc(100% - 2 * var(--m)), calc(100% - 2 * var(--m)) calc(100% - var(--m)), calc(100% - 3 * var(--m)) calc(100% - var(--m)), calc(100% - 3 * var(--m)) 100%,
+    calc(3 * var(--m)) 100%, calc(3 * var(--m)) calc(100% - var(--m)), calc(2 * var(--m)) calc(100% - var(--m)), calc(2 * var(--m)) calc(100% - 2 * var(--m)), var(--m) calc(100% - 2 * var(--m)), var(--m) calc(100% - 3 * var(--m)), 0 calc(100% - 3 * var(--m)),
+    0 calc(3 * var(--m)), var(--m) calc(3 * var(--m)), var(--m) calc(2 * var(--m)), calc(2 * var(--m)) calc(2 * var(--m)), calc(2 * var(--m)) var(--m), calc(3 * var(--m)) var(--m)
+  );
+}
+.mu-carte.rond { text-align: center }
+
+/* ---------- Le haut des grandes listes ---------- */
+.mu-haut { flex: none; display: flex; align-items: center; gap: 10px 14px; padding: 14px 24px; border-bottom: 1.5px solid var(--line); background: var(--panel) }
+.mu-haut h1 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 23px; line-height: 1.1 }
+.mu-haut .mu-compte { padding-top: 5px; white-space: nowrap }
+.mu-outils { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0 }
+.mu-filtre { display: flex; align-items: center; gap: 8px; width: 250px; min-width: 0; padding: 0 10px; border: 1.5px solid var(--line-2); background: var(--raised); color: var(--ink-3) }
+.mu-filtre:focus-within { outline: 2px solid var(--ink); outline-offset: -1px }
+.mu-filtre input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; outline: none; padding: 6px 0; appearance: none }
+.mu-filtre input::placeholder { color: var(--ink-3); opacity: 1 }
+.mu-filtre input::-webkit-search-cancel-button { display: none }
+.mu-effacer { display: grid; place-items: center; width: 24px; height: 26px; margin-right: -4px; padding: 0; border: 0; background: none; color: var(--ink-3) }
+.mu-effacer:hover { color: var(--ink) }
+.mu-chercher .mu-filtre { flex: 1; width: auto; padding: 0 14px }
+.mu-chercher .mu-filtre input { font-size: 17px; padding: 9px 0 }
+.mu-chercher .mu-filtre svg.i { width: 20px; height: 20px }
+.mu-chercher .mu-seg button { min-height: 42px }
+.mu-cherche-etat { font-size: 12px; white-space: nowrap }
+
+.mu-alphabet { position: relative; display: flex; flex-direction: column; padding: 8px 0; border-left: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent); touch-action: none; user-select: none; -webkit-user-select: none }
+.mu-alphabet button { flex: 1; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: 11px; line-height: 1 }
+.mu-alphabet button:hover { color: var(--ink); background: var(--raised) }
+.mu-alphabet button[aria-current] { color: var(--panel); background: var(--ink); font-weight: 700 }
+.mu-lettre { position: absolute; right: 44px; top: 50%; width: 84px; height: 84px; margin-top: -42px; display: grid; place-items: center; font-size: 46px; font-weight: 400; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--line); pointer-events: none; z-index: 3 }
+
+/* ---------- Les titres ---------- */
+.mu-liste { --cols: 42px 40px minmax(0, 1.5fr) minmax(0, 1fr) 78px 32px 52px 32px }
+.mu-liste.nue { --cols: 42px minmax(0, 1fr) 78px 32px 52px 32px }
+.mu-colonnes, .mu-ligne { display: grid; grid-template-columns: var(--cols); align-items: center; gap: 0 12px; padding: 0 20px 0 12px }
+.mu-colonnes { border-left: 3px solid transparent }
+.mu-colonnes { position: sticky; top: 0; z-index: 2; height: 30px; background: var(--panel); border-bottom: 1.5px solid color-mix(in srgb, var(--line) 30%, transparent); color: var(--ink-3); font-size: 11px }
+.mu-colonnes > :first-child { text-align: right; padding-right: 8px }
+.mu-colonnes > :nth-last-child(2) { text-align: right }
+.mu-section .mu-colonnes { position: static; display: none }
+.mu-ligne { height: 100%; border-left: 3px solid transparent; cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.mu-ligne:hover, .mu-ligne:focus-visible { background: var(--raised) }
+.mu-ligne:focus { outline: none }
+.mu-ligne:focus:not(:hover) { background: color-mix(in srgb, var(--raised) 60%, transparent) }
+.mu-ligne:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
+.mu-ligne.joue { background: var(--raised); border-left-color: var(--calm) }
+.mu-ligne.joue .mu-titre b { color: var(--calm) }
+.mu-no { position: relative; display: grid; place-items: center end; padding-right: 8px; color: var(--ink-3); font-size: 12px; min-height: 32px }
+.mu-play { position: absolute; inset: 0 0 0 auto; color: var(--ink); opacity: 0 }
+.mu-play svg.i { width: 17px; height: 17px }
+.mu-ligne:hover .mu-play, .mu-ligne:focus-visible .mu-play { opacity: 1 }
+.mu-ligne:hover .mu-no > :first-child, .mu-ligne:focus-visible .mu-no > :first-child { visibility: hidden }
+.mu-titre { min-width: 0 }
+.mu-titre > b { display: block; font-weight: 600; font-size: 13px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-titre > b a { color: inherit }
+.mu-titre > span { display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); min-width: 0 }
+.mu-titre > span > a, .mu-titre > span > span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-titre > span > .mu-q, .mu-titre > span > .d { display: none }
+.mu-titre > span a, .mu-alb a, a.mu-alb, .mu-demande-tx a, .mu-hero p a { color: inherit }
+@media (hover: hover) {
+  .mu-titre a:hover, .mu-alb a:hover, a.mu-alb:hover, .mu-demande-tx a:hover, .mu-hero p a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+}
+.mu-alb { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); font-size: 12px }
+.mu-duree { text-align: right; color: var(--ink-3); font-size: 12px }
+.mu-coeur svg.i { width: 17px; height: 17px }
+.mu-coeur.on { color: var(--ink) }
+.mu-coeur.on svg.i { fill: currentColor }
+.mu-ligne .mu-coeur:not(.on), .mu-plus { opacity: 0 }
+.mu-ligne:hover .mu-ic, .mu-ligne:focus-within .mu-ic { opacity: 1 }
+.mu-ic:focus-visible { opacity: 1 !important }
+.mu-q { display: inline-block; flex: none; padding: 0 5px; border: 1px solid currentColor; font-family: var(--fd); font-size: 10.5px; line-height: 14px; letter-spacing: -.02em; color: var(--ink-3); white-space: nowrap }
+.mu-q.q-flac { color: var(--ink-2) }
+.mu-q.q-youtube { color: var(--caution); border-style: dashed }
+.mu-disque { display: flex; align-items: flex-end; height: 100%; padding: 0 24px 7px; font-size: 12px; color: var(--ink-3); border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent) }
+.mu-ligne.manquante { color: var(--ink-3) }
+.mu-ligne.manquante .mu-titre b { font-weight: 500; color: var(--ink-3) }
+
+.mu-barres { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; color: var(--calm) }
+.mu-barres i { width: 3px; height: 4px; background: currentColor }
+.mu-barres i:nth-child(2) { height: 9px }
+.mu-barres i:nth-child(3) { height: 6px }
+.mu-barres.joue i { animation: mu-danse .9s ease-in-out infinite alternate; height: 14px; transform-origin: bottom }
+.mu-barres.joue i:nth-child(2) { animation-duration: .7s; animation-delay: -.4s }
+.mu-barres.joue i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.7s }
+@keyframes mu-danse { from { transform: scaleY(.21) } to { transform: scaleY(1) } }
+
+/* ---------- L'accueil ---------- */
+.mu-reprendre { display: grid; grid-template-columns: 60px minmax(0, 1fr) 32px; align-items: center; gap: 14px; width: calc(100% - 48px); min-height: 80px; margin: 20px 24px 0; padding: 8px 16px 8px 8px; border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); background: var(--ink); color: var(--panel); text-align: left; touch-action: manipulation }
+.mu-reprendre:hover { background: var(--ink-2) }
+.mu-reprendre:active { transform: translate(1px, 1px); box-shadow: none }
+.mu-reprendre b { display: block; font-family: var(--fd); font-weight: 400; font-size: 18px; line-height: 1.3 }
+.mu-reprendre span > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px }
+.mu-reprendre > svg.i { width: 32px; height: 32px }
+.mu-une { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 236px; padding: 26px 28px 52px; border-bottom: 1.5px solid var(--line); background: linear-gradient(180deg, var(--hero), var(--panel)) }
+.mu-une > * { position: relative }
+.mu-une > .waves { position: absolute }
+.mu-une h1 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 46px; line-height: 1.15; text-wrap: balance }
+.mu-une p { margin: 10px 0 18px; color: var(--ink-2) }
+.mu-pile { display: flex; padding-right: 8px; z-index: 2 }
+.mu-pile a { display: block; width: 138px; transition: transform .16s }
+.mu-pile a + a { margin-left: -62px }
+.mu-pile a:nth-child(odd) { transform: translateY(8px) }
+.mu-pile a:nth-child(even) { transform: translateY(-8px) }
+.mu-pile a:hover { transform: translateY(-16px) }
+.mu-pile .mu-pochette { width: 100%; box-shadow: 3px 3px 0 var(--line) }
+
+/* ---------- En-tête d'un album, d'un artiste, d'une playlist ---------- */
+.mu-hero { position: relative; overflow: hidden; display: flex; align-items: flex-end; gap: 28px; padding: 40px 28px 26px; border-bottom: 1.5px solid var(--line) }
+.mu-hero > * { position: relative }
+.mu-fond { position: absolute; inset: 0 }
+.mu-hero > .mu-fond { position: absolute }
+.mu-fond > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; opacity: .55 }
+.mu-fond > svg { opacity: .34 }
+.mu-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--panel) 24%, color-mix(in srgb, var(--panel) 78%, transparent) 62%, color-mix(in srgb, var(--panel) 30%, transparent)) }
+.mu-hero-tx { flex: 1; min-width: 0; padding-bottom: 2px }
+.mu-sorte { display: block; font-size: 12px; color: var(--ink-2) }
+.mu-hero h1 { margin: 6px 0 12px; font-family: var(--fd); font-weight: 400; font-size: 46px; line-height: 1.04; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance }
+.mu-hero h1.moyen { font-size: 34px }
+.mu-hero h1.long { font-size: 25px; line-height: 1.12 }
+.mu-hero p { margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink-2) }
+.mu-hero p a, .mu-hero p b { font-weight: 700; color: var(--ink) }
+.mu-hero .btn.ghost { background: var(--panel) }
+.mu-hero .confirm { background: var(--panel) }
+.mu-retour { position: absolute !important; left: 12px; top: 10px; z-index: 1; width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--line); background: var(--panel) }
+.mu-hero .mu-pochette.grande { margin-left: 22px }
+.mu-avance { color: var(--ink-2); font-size: 12px }
+
+/* ---------- Le catalogue ---------- */
+.mu-bande-titre { display: flex; align-items: center; gap: 12px; margin: 22px 24px 0; font-size: 12px; font-weight: 400; color: var(--ink-2) }
+.mu-bande-titre::after { content: ""; flex: 1; height: 7px; background: repeating-linear-gradient(180deg, var(--stripe) 0 1px, transparent 1px 3px); opacity: .7 }
+.mu-bande .mu-section { padding-top: 14px }
+.mu-resultats { transition: opacity .12s }
+.mu-resultats.vieux { opacity: .55 }
+.mu-rien { margin: 12px 24px; color: var(--ink-3) }
+.mu-cat { list-style: none; margin: 0; padding: 0 }
+.mu-cat.nue { padding-top: 8px }
+.mu-ligne-cat { display: grid; grid-template-columns: 54px minmax(0, 1.5fr) minmax(0, 1fr) 124px 52px 28px; align-items: center; gap: 0 12px; min-height: 54px; padding: 0 24px }
+.mu-cat.nue .mu-ligne-cat { grid-template-columns: 30px 32px minmax(0, 1fr) 124px 52px 28px; min-height: 46px }
+.mu-ligne-cat:hover { background: var(--raised) }
+.mu-cat-lire { position: relative; display: grid; place-items: center; justify-self: start; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--ink) }
+.mu-cat-lire > * { grid-area: 1 / 1 }
+.mu-cat-lire .mu-pochette + svg.i { position: relative; width: 22px; height: 22px; padding: 4px; background: var(--ink); color: var(--panel) }
+.mu-cat.nue .mu-cat-lire { width: 32px; height: 32px; color: var(--ink-3) }
+.mu-ligne-cat:hover .mu-cat-lire { color: var(--ink) }
+.mu-tel { position: relative; overflow: hidden; justify-self: end; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 116px; height: 28px; padding: 0 10px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); font-size: 11.5px; font-weight: 600; white-space: nowrap }
+.mu-tel svg.i { width: 14px; height: 14px }
+button.mu-tel:hover { background: var(--ink); color: var(--panel) }
+.mu-tel:disabled { opacity: .6; cursor: default }
+.mu-tel.route { border-style: dashed; color: var(--ink-2) }
+.mu-tel.route > i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--mid) 30%, transparent); transition: width .4s }
+.mu-tel > span { position: relative }
+.mu-tel.pret { border-color: transparent; background: none; color: var(--calm) }
+.mu-recentes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px }
+.mu-recentes .chip { font: inherit; font-size: 12px }
+.mu-recentes .chip:hover { color: var(--ink); background: var(--raised) }
+.mu-recentes .chip svg.i { width: 13px; height: 13px }
+
+/* ---------- Téléchargements ---------- */
+.mu-demandes { list-style: none; margin: 0 24px; padding: 0; border-top: 1.5px solid var(--line) }
+.mu-demande { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.25fr) 164px; align-items: center; gap: 6px 16px; padding: 11px 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent) }
+.mu-demande-img { position: relative; width: 48px }
+.mu-demande-img .mu-pochette.mini { width: 48px; height: 48px }
+.mu-demande-img button { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none }
+.mu-demande-img button svg.i { width: 24px; height: 24px; padding: 4px; background: var(--ink); color: var(--panel) }
+.mu-demande-tx { min-width: 0 }
+.mu-demande-tx b, .mu-demande-tx > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-demande-tx b { font-weight: 700; font-size: 13px }
+.mu-demande-tx > span { color: var(--ink-3); font-size: 11.5px }
+.mu-demande-etat { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 12px; font-size: 12px; color: var(--ink-2) }
+.mu-demande-etat p { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px }
+.mu-demande-etat p.rate { color: var(--fault) }
+.mu-demande-etat p svg.i { width: 14px; height: 14px }
+.mu-demande-infos { display: flex; align-items: center; gap: 8px; color: var(--ink-3) }
+.mu-demande-infos small { font-size: 11px; white-space: nowrap }
+.mu-demande-gestes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px }
+.mu-demande-gestes:has(.confirm) { grid-column: 1 / -1 }
+.mu-demande-gestes .btn { min-height: 30px }
+.mu-etapes { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.7fr 1fr .7fr; gap: 4px }
+.mu-etapes small { font-size: 10.5px; color: var(--ink-3) }
+.mu-etapes .ici small { color: var(--ink); font-weight: 700 }
+.mu-etapes .fait small { color: var(--ink-2) }
+.mu-jauge { display: block; height: 8px; border: 1.5px solid var(--line); background: var(--panel); overflow: hidden }
+.mu-etapes li:not(.ici):not(.fait) .mu-jauge { border-color: color-mix(in srgb, var(--line) 35%, transparent) }
+.mu-jauge i { display: block; height: 100%; background: var(--mid); transition: width .4s }
+.mu-etapes .fait .mu-jauge i { background: var(--deep) }
+:root[data-phase="nuit"] .mu-etapes .fait .mu-jauge i, :root[data-phase="soir"] .mu-etapes .fait .mu-jauge i { background: var(--light) }
+
+/* ---------- Rien, en chargement, en erreur ---------- */
+.mu-vide { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 64px 28px }
+.mu-vide > .mu-pochette { width: 148px; box-shadow: 3px 3px 0 var(--line) }
+.mu-vide > div { max-width: 380px }
+.mu-vide h2 { margin: 0 0 8px; font-family: var(--fd); font-weight: 400; font-size: 19px; line-height: 1.2 }
+.mu-vide p { margin: 0 0 14px; color: var(--ink-2) }
+.mu-erreur { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 24px; padding: 12px 14px; border: 1.5px dashed var(--fault) }
+.mu-erreur > svg.i { color: var(--fault) }
+.mu-erreur > span { flex: 1; min-width: 180px }
+.attente i { display: block; height: 11px; margin: 5px 0; background: color-mix(in srgb, var(--line) 14%, transparent) }
+.attente .mu-pochette, .mu-pochette.attente { border-color: color-mix(in srgb, var(--line) 22%, transparent); box-shadow: none !important; background: repeating-conic-gradient(color-mix(in srgb, var(--line) 9%, transparent) 0 25%, transparent 0 50%) 0 0 / 8px 8px }
+.mu-hero.attente i.gros { height: 40px; width: min(420px, 80%); margin: 10px 0 14px }
+.mu-squelette .mu-ligne { height: 48px; --cols: 42px 40px minmax(0, 1fr) }
+.mu-squelette .mu-ligne.nue { --cols: 42px minmax(0, 1fr) }
+.mu-squelette, .mu-carte.attente, .mu-ligne.attente { animation: mu-souffle 1.4s ease-in-out infinite alternate }
+@keyframes mu-souffle { from { opacity: 1 } to { opacity: .45 } }
+
+/* ---------- Menu d'un titre, petit mot ---------- */
+.mu-voile { position: fixed; inset: 0; z-index: 48 }
+.mu-menu { position: fixed; width: 250px; max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; padding: 0 0 6px; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line) }
+.mu-menu-tete { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 6px; border-bottom: 1.5px solid var(--line); background: var(--raised) }
+.mu-menu-tete .mu-pochette { width: 40px; height: 40px }
+.mu-menu-tete > span:last-child { min-width: 0; flex: 1 }
+.mu-menu-tete b, .mu-menu-tete small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-menu-tete small { color: var(--ink-3); font-size: 11.5px }
+.mu-menu button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 7px 13px; border: 0; background: none; text-align: left }
+.mu-menu button:hover, .mu-menu button:focus { background: var(--ink); color: var(--panel); outline: none }
+.mu-menu hr { margin: 6px 0; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--line) 35%, transparent) }
+.mu-mot { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 32px); padding: 9px 14px; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--line); animation: mu-monte .16s ease-out }
+.mu-mot svg.i { color: var(--calm) }
+.mu-mot.mauvais { border-color: var(--fault) }
+.mu-mot.mauvais svg.i { color: var(--fault) }
+@keyframes mu-monte { from { transform: translate(-50%, 10px); opacity: 0 } }
+
+/* ---------- La carte de la Maison ---------- */
+.mu-maison-albums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; padding-top: 4px }
+.mu-maison-albums a { display: block }
+.mu-maison-albums .mu-pochette { width: 100% }
+.mu-maison-albums a:hover .mu-pochette { box-shadow: 2px 2px 0 var(--line) }
+.mu-maison-joue { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding-top: 4px }
+.mu-maison-joue > div { padding-left: 6px; min-width: 0 }
+.mu-maison-joue b, .mu-maison-joue div > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-maison-joue div > span { color: var(--ink-3) }
+.mu-maison-joue small { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--ink-3); font-size: 11.5px }
+.mu-maison-joue small .mu-barres { display: inline-flex; overflow: visible }
+.mu-maison-joue .btn { min-width: 38px; padding: 0 9px }
+.mu-maison-mot { margin: 6px 0; color: var(--ink-3) }
+
+/* ---------- Modifier une playlist ---------- */
+.mu-mes header { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 0; margin-bottom: 4px }
+.mu-mes header h2 { margin-bottom: 0 }
+.mu-fin { display: flex; justify-content: flex-end }
+.mu-poignee { cursor: grab; touch-action: none }
+.mu-poignee:active { cursor: grabbing; color: var(--ink) }
+.mu-poignee svg.i { width: 18px; height: 18px }
+.mu-liste.ordre { --cols: 42px 40px minmax(0, 1.5fr) minmax(0, 1fr) 78px 32px 52px 64px }
+.mu-ligne.manquante { grid-template-columns: 42px 40px minmax(0, 1fr) auto 64px }
+.mu-liste.tenue { cursor: grabbing; user-select: none; -webkit-user-select: none }
+.mu-liste.tenue [data-rang] { position: relative; transition: transform .14s }
+.mu-liste.tenue .moi { z-index: 1; transition: none; background: var(--raised); outline: 1.5px solid var(--line); outline-offset: -1.5px; box-shadow: 3px 3px 0 var(--line) }
+.mu-hero p .mu-finamp { flex-basis: 100%; font-size: 11.5px; color: var(--ink-3) }
+.mu .btn.mu-carre { width: 42px; padding: 0; justify-content: center }
+.mu-renomme { display: block; width: 100%; max-width: 640px; margin: 4px 0 10px; padding: 4px 10px; font-family: var(--fd); font-size: 34px; line-height: 1.15; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); outline: none; border-radius: 0 }
+.mu-renomme::selection { background: var(--ink); color: var(--panel) }
+.mu-renomme:focus { outline: 2px solid var(--ink); outline-offset: 1px }
+.mu-ligne-cat > .mu-plus { margin-left: -4px }
+.mu-ligne-cat:hover .mu-plus, .mu-ligne-cat:focus-within .mu-plus { opacity: 1 }
+.mu-mot > button { flex: none; margin: -3px -6px -3px 4px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line) }
+.mu-mot > button:hover { background: var(--ink); color: var(--panel) }
+.mu-mot > span { min-width: 0 }
+
+/* ---------- Les fenêtres : choisir une playlist, en créer une ---------- */
+.mu-voile.fen { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 20px; background: var(--scrim) }
+.mu-fen { display: flex; flex-direction: column; min-width: 0; width: min(480px, 100%); max-height: min(680px, 100%); background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); outline: none }
+.mu-fen > header { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 16px; border-bottom: 1.5px solid var(--line); background: var(--raised) }
+.mu-fen > header > span:not(.mu-pochette) { flex: 1; min-width: 0 }
+.mu-fen > header .mu-pochette { width: 40px; height: 40px }
+.mu-fen h2 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 16.8px; line-height: 1.2 }
+.mu-fen > header small { display: block; color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-fen-corps { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px }
+.mu-fen > footer { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1.5px solid var(--line) }
+.mu-fen .btn { min-height: 34px }
+.mu-fen .btn svg.i { width: 16px; height: 16px }
+.mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; color: var(--ink-2); font-size: 12px }
+.mu-note svg.i { flex: none; width: 15px; height: 15px; margin-top: 2px }
+.mu-rate { margin: 0 0 12px; padding: 8px 12px; border: 1.5px dashed var(--fault) }
+.mu-choix-haut { display: flex; gap: 10px; margin-bottom: 10px }
+.mu-choix-haut .mu-filtre { flex: 1; width: auto }
+.mu-choix-haut .btn { flex: none }
+.mu-choix-haut .btn:only-child { flex: 1; justify-content: center }
+.mu-choix { list-style: none; margin: 0 -16px -14px; padding: 0; border-top: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent) }
+.mu-choix button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0 16px; border: 0; background: none; color: var(--ink); text-align: left }
+.mu-choix button:not(:disabled):hover { background: var(--raised) }
+.mu-choix button:focus-visible { outline-offset: -3px }
+.mu-choix button:disabled { cursor: default }
+.mu-choix button:disabled b { color: var(--ink-3) }
+.mu-choix b, .mu-choix small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-choix b { font-size: 13px }
+.mu-choix small { color: var(--ink-3); font-size: 11.5px }
+.mu-choix button > svg.i { width: 16px; height: 16px; color: var(--ink-3) }
+.mu-choix em { display: flex; align-items: center; gap: 5px; font-style: normal; font-size: 11.5px; color: var(--ink-3) }
+.mu-choix em svg.i { width: 14px; height: 14px; color: var(--calm) }
+.mu-form label { display: block; margin-bottom: 14px }
+.mu-form label > span { display: block; margin-bottom: 5px; font-size: 12px; color: var(--ink-2) }
+.mu-form input, .mu-form textarea { display: block; width: 100%; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line-2); border-radius: 0; outline: none; resize: vertical }
+.mu-form input::placeholder, .mu-form textarea::placeholder { color: var(--ink-3); opacity: 1 }
+.mu-form input:focus, .mu-form textarea:focus { outline: 2px solid var(--ink); outline-offset: -1px }
+.mu-bilan { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--line) }
+.mu-bilan li { padding: 8px 12px; font-size: 11.5px; color: var(--ink-2) }
+.mu-bilan li + li { border-left: 1.5px solid var(--line) }
+.mu-bilan b { display: block; font-family: var(--fd); font-weight: 400; font-size: 23px; line-height: 1.2; color: var(--ink) }
+.mu-apercu { list-style: none; margin: 0 -16px -14px; padding: 0; border-top: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent) }
+.mu-apercu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 7px 16px; content-visibility: auto; contain-intrinsic-size: auto 48px }
+.mu-apercu b, .mu-apercu small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mu-apercu b { font-size: 13px; font-weight: 600 }
+.mu-apercu small, .mu-apercu em { color: var(--ink-3); font-size: 11.5px; font-style: normal }
+.mu-apercu .cat em { color: var(--ink); font-weight: 600 }
+.mu-apercu .rien b { color: var(--ink-3); font-weight: 500 }
+
+@media (max-width: 1180px) and (min-width: 760px) {
+  .mu-liens a { gap: 8px; padding-right: 9px; font-size: 12.5px }
+  .mu { grid-template-columns: 200px minmax(0, 1fr); padding-inline: 16px }
+  .mu-liste:not(.nue) { --cols: 42px 40px minmax(0, 1fr) 78px 32px 52px 32px }
+  .mu-ligne > .mu-alb, .mu-colonnes > :nth-last-child(5):not(:first-child):not(:nth-child(2)) { display: none }
+  .mu-ligne-cat { grid-template-columns: 54px minmax(0, 1fr) 124px 52px 28px }
+  .mu-liste.ordre { --cols: 42px 40px minmax(0, 1fr) 78px 32px 52px 64px }
+  .mu-ligne-cat > .mu-alb { display: none }
+  .mu-pile a:nth-child(n + 4) { display: none }
+  .mu-haut { flex-wrap: wrap }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 759px) {
+  .mu { display: flex; flex-direction: column; gap: 0; padding: 0 }
+  .mu-nav, .mu-page { border: 0; box-shadow: none; background: none }
+  .mu-page { flex: 1; background: var(--panel) }
+  .mu-nav { flex: none; border-bottom: 1.5px solid var(--line); background: var(--ground); overflow: visible }
+  .mu-liens { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+  .mu-liens::-webkit-scrollbar { display: none }
+  .mu-liens a { flex: none; gap: 7px; min-height: 38px; padding: 0 12px; border: 1.5px solid color-mix(in srgb, var(--line) 35%, transparent); background: var(--panel); font-size: 12.5px }
+  .mu-liens a[aria-current] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
+  .mu-liens a[aria-current] small { background: var(--panel); color: var(--ink) }
+  .mu-liens svg.i { width: 15px; height: 15px }
+
+  .mu .btn { min-height: 42px }
+  .mu-ic { width: 40px; height: 44px }
+  .mu-lien, .mu-entete > a { padding: 8px 0 4px }
+  .mu-section { padding-top: 18px }
+  .mu-entete { padding: 0 16px; margin-bottom: 8px }
+  .mu-entete h2 { font-size: 14.5px }
+  .mu-fleches { display: none }
+  .mu-entete > .mu-fleches + a { margin-left: auto }
+  .mu-etagere { grid-auto-columns: 134px; gap: 12px; padding: 2px 16px 4px; scroll-padding: 0 16px }
+  .mu-grille { margin: 14px 16px 0 }
+  .mu-cases { gap: 0 12px }
+  .mu-corps.lettres .mu-grille { margin-right: 10px }
+  .mu-corps.lettres { grid-template-columns: minmax(0, 1fr) 24px }
+  .mu-alphabet { border-left: 0; padding: 4px 0 }
+  .mu-alphabet button { font-size: 10px }
+  .mu-carte-lire { display: none }
+
+  .mu-haut { flex-wrap: wrap; padding: 11px 16px; gap: 8px 10px }
+  /* La barre du haut dit déjà le nom de la page. */
+  .mu-haut h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .mu-haut .mu-compte { padding: 0 }
+  .mu-outils { flex-basis: 100%; margin: 0 }
+  .mu-outils:empty { display: none }
+  .mu-outils:has(> a:only-child) { flex-basis: auto; margin-left: auto }
+  .mu-filtre { flex: 1; width: auto }
+  .mu-filtre input, .mu-chercher .mu-filtre input { font-size: 16px; padding: 8px 0 } /* 16 px : Safari ne zoome pas au focus */
+  .mu-effacer { width: 36px; height: 38px; margin-right: -8px }
+  .mu-seg button, .mu-chercher .mu-seg button { min-height: 39px; padding: 0 9px }
+  .mu-chercher .mu-filtre { flex-basis: 100% }
+  .mu-chercher .mu-seg { flex: 1 }
+  .mu-chercher .mu-seg button { flex: 1; min-height: 38px }
+
+  .mu-colonnes { display: none }
+  .mu-defile { scroll-padding-top: 0 }
+  .mu-ligne, .mu-liste.nue .mu-ligne { grid-template-columns: 44px minmax(0, 1fr) 40px 40px; gap: 0 10px; padding: 0 6px 0 13px }
+  .mu-liste.nue .mu-ligne, .mu-squelette .mu-ligne.nue { grid-template-columns: 28px minmax(0, 1fr) 40px 40px }
+  .mu-ligne > .mu-pochette.mini { width: 44px; height: 44px; grid-area: 1 / 1 }
+  .mu-ligne:not(.nue) > .mu-no { display: none }
+  .mu-ligne.joue:not(.nue) > .mu-no { display: grid; grid-area: 1 / 1; z-index: 1; place-items: center; width: 44px; height: 44px; padding: 0; background: color-mix(in srgb, var(--panel) 78%, transparent) }
+  .mu-ligne.nue .mu-no { padding: 0; place-items: center }
+  .mu-play, .mu-ligne > .mu-alb, .mu-ligne > .mu-qual, .mu-ligne > .mu-duree { display: none }
+  .mu-ligne:hover { background: none }
+  .mu-ligne.joue:hover { background: var(--raised) }
+  .mu-ligne:active { background: var(--raised) }
+  .mu-ligne:hover .mu-no > :first-child { visibility: visible }
+  .mu-ligne .mu-coeur:not(.on), .mu-plus { opacity: 1 }
+  .mu-titre > b { font-size: 13.5px }
+  .mu-titre > span > .mu-q, .mu-titre > span > .d { display: inline-block }
+  .mu-disque { padding-inline: 16px }
+  .mu-liste.ordre .mu-ligne { grid-template-columns: 44px minmax(0, 1fr) 88px; padding-right: 2px }
+  /* Au téléphone, la poignée prend la place du cœur, qui reste dans le menu. */
+  .mu-liste.ordre .mu-ligne > .mu-coeur { display: none }
+  .mu-liste.ordre .mu-ligne.manquante { grid-template-columns: 44px minmax(0, 1fr) auto 88px; gap: 0 6px }
+  .mu-liste.ordre .manquante .mu-titre { padding-left: 4px }
+  .mu-fin .mu-ic { width: 44px; height: 60px }
+  .mu .btn.mu-carre, .mu-hero .btns > .btn.mu-carre { flex: none; width: 46px }
+  .mu-hero .btns > .btn:has(~ .mu-carre) { flex: 1 1 30% }
+  .mu-hero .btns > .confirm { flex-basis: 100% }
+  .mu-renomme { font-size: 24px; text-align: center }
+  .mu-large { display: none }
+  .mu-outils .btn { min-height: 44px }
+
+  .mu-reprendre { width: calc(100% - 32px); margin: 16px 16px 0 }
+  .mu-une { display: block; min-height: 0; padding: 20px 16px 48px }
+  .mu-une h1 { font-size: 31.5px }
+  .mu-une p { margin: 8px 0 14px; font-size: 12px }
+  .mu-pile { display: none }
+  .mu-une .btns { flex-wrap: nowrap }
+  .mu-une .btns .btn { flex: 1; white-space: nowrap }
+
+  .mu-hero, .mu-hero.rond { flex-direction: column; align-items: center; gap: 16px; padding: 18px 16px 18px; text-align: center }
+  .mu-hero .mu-pochette.grande { width: min(212px, 54vw); margin: 0 }
+  .mu-hero-tx { width: 100% }
+  .mu-hero h1 { font-size: 30px; margin: 4px 0 8px }
+  .mu-hero h1.moyen { font-size: 24px }
+  .mu-hero h1.long { font-size: 19px }
+  .mu-hero p { justify-content: center; margin-bottom: 14px; font-size: 12px }
+  .mu-hero .btns { justify-content: center }
+  .mu-hero .btns > .btn { flex: 1 1 40% }
+  .mu-hero .btns > .btn.ghost { flex-basis: 100% }
+  .mu-fond::after { background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 25%, transparent), color-mix(in srgb, var(--panel) 88%, transparent) 52%, var(--panel) 78%) }
+  .mu-retour { left: 10px; width: 42px; height: 40px }
+  .mu-hero.attente { align-items: center }
+  .mu-hero.attente i { margin-inline: auto }
+  .mu-hero-tx > .btns .confirm { justify-content: center; padding: 10px }
+
+  .mu-bande-titre { margin: 18px 16px 0 }
+  .mu-rien { margin-inline: 16px }
+  .mu-ligne-cat, .mu-cat.nue .mu-ligne-cat { grid-template-columns: 44px minmax(0, 1fr) auto 44px; gap: 0 10px; min-height: 60px; padding: 0 2px 0 16px }
+  .mu-ligne-cat > .mu-plus { width: 44px }
+  .mu-cat.nue .mu-ligne-cat { grid-template-columns: 22px 36px minmax(0, 1fr) auto 44px; min-height: 54px; padding-left: 12px }
+  .mu-ligne-cat > .mu-alb, .mu-ligne-cat > .mu-duree { display: none }
+  .mu-cat-lire, .mu-cat-lire .mu-pochette.mini { width: 44px; height: 44px }
+  .mu-cat.nue .mu-cat-lire { width: 36px; height: 44px }
+  .mu-ligne-cat .mu-no, .mu-cat.nue .mu-no { padding: 0; place-items: center }
+  .mu-ligne-cat .mu-tel, .mu-manque .mu-tel { min-width: 58px; height: 38px }
+  .mu-ligne-cat button.mu-tel, .mu-manque button.mu-tel { min-width: 44px; padding: 0 }
+  .mu-ligne-cat button.mu-tel svg.i, .mu-manque button.mu-tel svg.i { width: 18px; height: 18px }
+  .mu-ligne-cat button.mu-tel span, .mu-manque button.mu-tel span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+  .mu-demandes { margin: 0 16px }
+  .mu-demande { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; padding: 12px 0 }
+  .mu-demande-etat, .mu-demande-gestes { grid-column: 1 / -1 }
+  .mu-demande-gestes { justify-content: flex-start; }
+  .mu-demande-gestes .btn { min-height: 38px }
+
+  .mu-vide { flex-direction: column; gap: 20px; padding: 40px 24px; text-align: center }
+  .mu-vide > .mu-pochette { width: 128px }
+  .mu-recentes { justify-content: center }
+  .mu-recentes .chip { min-height: 38px }
+  .mu-erreur { margin-inline: 16px }
+
+  .mu-voile { background: var(--scrim) }
+  .mu-menu { inset: auto 0 0 !important; width: auto; padding-bottom: calc(10px + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; box-shadow: none; animation: mu-feuille .16s ease-out }
+  .mu-menu-tete { padding: 13px 16px }
+  .mu-menu button { min-height: 50px; padding: 0 18px; font-size: 14px }
+  .mu-mot { bottom: calc(148px + env(safe-area-inset-bottom)); width: max-content }
+  .mu-mot > button { min-height: 44px; margin-block: -8px; padding: 0 14px }
+  .mu-voile.fen { place-items: stretch; padding: 0 }
+  .mu-fen { width: auto; max-height: none; min-height: 0; border: 0; box-shadow: none; animation: mu-feuille .16s ease-out }
+  .mu-fen > header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 10px }
+  .mu-fen > header .mu-ic { width: 44px }
+  .mu-fen > footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)) }
+  .mu-fen > footer .btn { flex: 1 1 auto; justify-content: center }
+  .mu-fen > footer .btn.mu-fort { order: -1; flex-basis: 100% }
+  .mu-fen .btn { min-height: 44px }
+  .mu-fen input, .mu-fen textarea { font-size: 16px; min-height: 44px }
+  .mu-choix button { min-height: 60px }
+  .mu-choix .mu-pochette.mini { width: 44px; height: 44px }
+  .mu-choix button { grid-template-columns: 44px minmax(0, 1fr) auto }
+  @keyframes mu-feuille { from { transform: translateY(60px) } }
+}

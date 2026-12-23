@@ -1,0 +1,417 @@
+/*
+ * Lagon · Mac : la structure (fidèle à maquettes/lagon.html ?t=mac et, sous 760 px, à maquettes/phone.html).
+ * Aucune couleur ici : seulement des jetons de tokens.css.
+ */
+*,*::before,*::after { box-sizing: border-box }
+html, body { margin: 0; min-height: 100%; overscroll-behavior-x: none /* le geste retour est à nous : shell/trackpad.ts */ }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 12.5px/1.55 var(--f); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: var(--flag); color: var(--flag-ink) }
+:focus-visible { outline: 2px solid var(--flag); outline-offset: 2px }
+button { font: inherit; color: inherit; cursor: pointer }
+a { color: inherit }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block }
+.disp { font-family: var(--fd); font-weight: 400 }
+svg.i { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+/* Fondu d'environ une seconde quand le moment de la journée change (après le premier rendu) */
+.ready body, .ready .top, .ready .pane, .ready .run, .ready .flagitem, .ready .chip, .ready .btn, .ready .cmd,
+.ready .hero, .ready .row, .ready .tabbar {
+  transition: background-color .9s ease, color .9s ease, border-color .9s ease, box-shadow .9s ease;
+}
+
+/* ---------- Barre du haut : blanche à toute heure ---------- */
+.top {
+  --panel: var(--bar); --raised: var(--bar-raised); --ink: var(--bar-ink); --ink-2: var(--bar-ink-2); --ink-3: var(--bar-ink-3);
+  --line: var(--bar-line); --line-2: var(--bar-line);
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 16px; min-width: 0;
+  height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 24px 0;
+  background: var(--bar); color: var(--bar-ink); border-bottom: 1.5px solid var(--bar-line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--fd); font-size: 15.75px; letter-spacing: .02em; text-decoration: none }
+.brand svg { width: 22px; height: 22px }
+.brand .moon { fill: var(--flag) }
+.host { display: flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; min-width: 0; overflow: hidden }
+.host strong { color: var(--ink); font-weight: 600 }
+.cmd {
+  margin-left: auto; display: flex; align-items: center; gap: 10px; width: 340px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 7px 10px; color: var(--ink-3); text-align: left;
+}
+.cmd span { flex: 1 }
+.ib { display: none; width: 34px; height: 34px; place-items: center; border: 1.5px solid var(--line); background: var(--panel); margin-left: auto }
+kbd { font: inherit; font-size: 11px; color: var(--ink-2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px }
+.reco {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px dashed var(--line-2); color: var(--ink-2);
+  font-size: 11.5px; white-space: nowrap;
+}
+
+/* ---------- Kit ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--r); padding: 6px 12px;
+  font-weight: 600; font-size: 12px; border: 1.5px solid var(--line-2); background: var(--raised); color: var(--ink);
+  box-shadow: 1px 1px 0 var(--line); transition: filter .15s, transform .15s;
+}
+.btn:hover { filter: brightness(1.06) }
+.btn:active { transform: translate(1px, 1px); box-shadow: none }
+.btn:disabled { opacity: .55; cursor: default; transform: none }
+.btn.primary { background: var(--flag); border-color: var(--flag); color: var(--flag-ink); box-shadow: 2px 2px 0 var(--line) }
+.btn.ghost { background: none; box-shadow: none }
+.btn.danger { border-color: var(--fault); color: var(--fault); background: none; box-shadow: none }
+.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 4px 4px 4px 10px; border: 1.5px dashed var(--fault) }
+.confirm span { font-weight: 600 }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block }
+.dot.ok { background: var(--calm); opacity: .85 }
+.dot.bad { background: var(--fault) }
+.dot.warn { background: var(--caution) }
+.dot.flag { background: var(--flag); box-shadow: 0 0 0 3px var(--flag-halo) }
+.dot.idle { background: var(--ink-3); opacity: .5 }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1.5px solid var(--line); border-radius: 99px; color: var(--ink-2); font-size: 11.5px; background: var(--panel) }
+.chip .dot { width: 6px; height: 6px }
+
+/* Fenêtre Mac : barre de titre rayée, ombre d'un pixel */
+.pane {
+  border: 1.5px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: 2px 2px 0 var(--line);
+  padding: 0 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.pane-h {
+  display: flex; align-items: center; gap: 8px; margin: 0 -18px 4px; padding: 6px 12px; border-bottom: 1.5px solid var(--line);
+  background: repeating-linear-gradient(180deg, var(--stripe) 0 1px, var(--panel) 1px 3px);
+}
+.pane-h h3 { margin: 0 auto; flex: none; font-family: var(--fd); font-weight: 400; font-size: 13.65px; letter-spacing: .01em; background: var(--title-bg); color: var(--title-ink); padding: 0 8px }
+.pane-h .aside, .pane-h .plink { font-size: 11.5px; color: var(--ink-3); background: var(--panel); padding: 0 6px }
+.pane-h .plink { font-size: 12px; color: var(--ink-2); text-decoration: none; border: 0; border-bottom: 1px solid var(--line-2) }
+.pane.flush { padding: 0 }
+.pane.flush > .pane-h { margin: 0 }
+.pane.bad { border-color: var(--fault) }
+
+.empty { display: flex; align-items: center; gap: 10px; padding: 12px 2px; color: var(--ink-3) }
+.empty svg { color: var(--calm) }
+
+.facts { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 12px; align-items: center; font-size: 12px }
+.facts .k { color: var(--ink-3) }
+.facts .v { color: var(--ink-2); text-align: right; white-space: nowrap }
+.facts .v.bad { color: var(--fault) }
+canvas.meter { width: 100%; height: 8px }
+.big { font-family: var(--fd); font-size: 31.5px; line-height: 1; color: var(--ink) }
+.big.warn { color: var(--caution) }
+
+/* Listes en lignes (téléphone, et cartes simples) */
+.rows { display: flex; flex-direction: column }
+.row {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; min-height: 50px; width: 100%;
+  border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent); background: none; text-align: left;
+}
+.row:first-child { border-top: 0 }
+.row .tx { flex: 1; min-width: 0 }
+.row .tx b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.row .tx span { display: block; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.row .chev { color: var(--ink-3); transition: transform .12s }
+.row.open .chev { transform: rotate(90deg) }
+.row.flag .tx span { color: var(--flag); font-weight: 700 }
+.row.bad .tx span { color: var(--fault); font-weight: 700 }
+
+/* Tuile de session (En cours) */
+.running { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0 }
+.run {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r);
+  background: var(--raised); box-shadow: 2px 2px 0 var(--line); text-align: left; min-width: 0; min-height: 120px;
+  transition: border-color .15s, transform .15s;
+}
+.run:hover { transform: translateY(-1px) }
+.run .h { display: flex; align-items: center; gap: 8px }
+.run .h b { font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.run .h span { color: var(--ink-3); font-size: 11.5px; white-space: nowrap }
+.run .st { font-size: 12px; color: var(--ink-2) }
+.run.needs { border-color: var(--flag); box-shadow: 2px 2px 0 var(--flag) }
+.run.needs .st { color: var(--flag); font-weight: 600 }
+.run pre { margin: 0; font: inherit; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); white-space: pre-wrap; overflow: hidden; flex: 1; border-top: 1px dashed var(--line); padding-top: 8px; max-height: 6.5em }
+.perms { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.perms .lbl { color: var(--ink-3); font-size: 11.5px; margin-right: 4px }
+.newrun { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed var(--line-2); border-radius: var(--r); background: none; color: var(--ink-3); padding: 4px 12px; margin-left: auto }
+.newrun:hover { color: var(--ink); border-color: var(--ink-3) }
+
+/* Le kit en pixels (repris des maquettes lagon.html / phone.html). */
+canvas.tide { display: block; width: 100%; height: 112px }
+canvas.thinkc { width: 216px; height: 42px; flex: none }
+.think { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px dashed var(--line-2); border-radius: var(--r); background: var(--raised) }
+.think canvas { width: 216px; height: 42px; flex: none }
+.think .tx { flex: 1; min-width: 0 }
+.think .tx b { display: block; font-weight: 600 }
+.think .tx span { color: var(--ink-3); font-size: 12px }
+.run canvas.mini, canvas.mini { display: block; width: 168px; height: 24px }
+
+/* Grand chiffre + unité + indice pleine largeur (ex. la charge) ; rangée d'étiquettes sous une marée. */
+.elev { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.elev .u { color: var(--ink-2) }
+.elev .hint { flex-basis: 100%; color: var(--ink-3); font-size: 12px }
+.elev .hint.warn { color: var(--caution) }
+.axis { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 10.5px; margin-top: -4px }
+
+/* ---------- MAISON ---------- */
+.app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column }
+.hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px;
+  padding: 18px 24px 44px; border-bottom: 1.5px solid var(--line);
+  background: linear-gradient(180deg, var(--hero), var(--ground) 70%);
+}
+.hero > *:not(.waves) { position: relative }
+.waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 36px; pointer-events: none; z-index: 1 }
+.clockbox { display: flex; align-items: center; gap: 16px }
+canvas.clock { width: 144px; height: 144px; flex: none }
+.greet h1 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 21px; line-height: 1.15 }
+.greet p { margin: 6px 0 0; color: var(--ink-3) }
+
+.todo-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px }
+.todo-h h2 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 16.8px }
+.todo-h h2 .n { color: var(--flag) }
+.todo-h p { margin: 0; color: var(--ink-3) }
+.flags { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px }
+.flags.n1 { grid-template-columns: minmax(0, 560px) }
+.flags.n2 { grid-template-columns: 1.3fr 1fr }
+.flagitem {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 11px 14px 11px 34px; min-width: 0;
+  background: var(--panel); border: 1.5px solid var(--flag); border-radius: var(--r); box-shadow: 2px 2px 0 var(--line);
+}
+.flagitem.fault { border-color: var(--fault) }
+.flagitem.caution { border-color: var(--caution) }
+.flagitem.lead {
+  --panel: var(--lead-bg); --raised: var(--lead-raised); --ink: var(--lead-ink); --ink-2: var(--lead-ink-2); --line: var(--lead-line); --line-2: var(--lead-line);
+  background: var(--lead-bg); color: var(--lead-ink); box-shadow: 3px 3px 0 var(--flag);
+}
+.flagitem.lead.caution { box-shadow: 3px 3px 0 var(--caution) }
+.flagitem.lead.fault { box-shadow: 3px 3px 0 var(--fault) }
+.flagitem .mk { position: absolute; left: 11px; top: 13px; width: 14px; height: 16px; color: var(--flag) }
+.flagitem.fault .mk { color: var(--fault) }
+.flagitem.caution .mk { color: var(--caution) }
+.flagitem .t { font-weight: 600 }
+.flagitem .d { color: var(--ink-2); font-size: 12px }
+.flagitem .d.faire, .atoi-detail .faire { color: var(--ink) }
+.atoi-detail { flex-wrap: wrap }
+.atoi-detail .d { flex: 1 1 100%; color: var(--ink-2); font-size: 12px }
+.flagitem .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 2px }
+.atoi-more {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 8px 4px 4px; background: none;
+  border: 1.5px dashed var(--line-2); color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer;
+}
+.atoi-more:hover { color: var(--ink); border-style: solid }
+.atoi-more svg { width: 14px; height: 14px; transform: rotate(90deg) }
+.atoi-more[aria-expanded="true"] svg { transform: rotate(-90deg) }
+.atoi > .pane.rows { margin-top: 10px; max-width: 760px }
+.calmnote { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px dashed var(--line-2); color: var(--ink-2); max-width: 560px; background: color-mix(in srgb, var(--panel) 70%, transparent) }
+
+/* La grille des blocs : chaque bloc est placé par shell/Grille.tsx (colonne, largeur, hauteur standard --h). */
+.grille { padding: 16px 24px 24px }
+.casiers { position: relative }
+.casier { position: absolute }
+/* Taille standard : la carte remplit sa case, le surplus défile sous la barre de titre. */
+.casier > :not(.casier-outils, .casier-tailles) { box-sizing: border-box; height: var(--h) }
+.casier > .pane { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent }
+.casier > .pane > * { flex-shrink: 0 }
+.casier > .pane > .pane-h { position: sticky; top: 0; z-index: 1 }
+.casier > .pane > .pane-h { padding-left: 34px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.casier.tenu { z-index: 5; cursor: grabbing; filter: drop-shadow(6px 6px 0 var(--scrim)) }
+.casier.tenu > .pane > .pane-h { cursor: grabbing }
+.casiers.bouge .casier:not(.tenu) { transition: top .17s ease-out, left .17s ease-out }
+.fantome { position: absolute; border: 2px dashed var(--ink-3); background: var(--calm-wash) }
+.casier-outils { position: absolute; z-index: 2; left: 10px; top: 8px; display: flex; gap: 6px }
+.casier-outils button {
+  position: relative; display: grid; place-items: center; width: 17px; height: 17px; padding: 0;
+  border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
+}
+.casier-outils button svg { width: 11px; height: 11px; stroke-width: 2.6 }
+.casier-outils button:hover { background: var(--ink); color: var(--panel) }
+.casier-outils button::after { content: ""; position: absolute; inset: -6px -3px }
+@media (hover: hover) {
+  .casiers:not(.ranger) .casier-outils { opacity: 0 }
+  .casiers:not(.ranger) .casier:hover .casier-outils, .casier-outils:focus-within { opacity: 1 }
+}
+@media (hover: none) {
+  .casiers:not(.ranger) .casier-outils { display: none }
+  .casiers:not(.ranger) .casier > .pane > .pane-h { padding-left: 10px }
+}
+/* Les tailles, pendant le rangement : P, M, G, XG, et deux colonnes. */
+.casier-tailles { position: absolute; z-index: 2; left: 0; right: 0; bottom: 14px; margin: 0 auto; width: max-content; display: flex; box-shadow: 2px 2px 0 var(--line) }
+.casier-tailles button { display: grid; place-items: center; min-width: 40px; height: 34px; padding: 0 8px; border: 1.5px solid var(--line); margin-left: -1.5px; background: var(--panel); color: var(--ink); font-family: var(--fd); font-size: 13px }
+.casier-tailles button.large { margin-left: 8px }
+.casier-tailles button:hover { background: var(--raised) }
+.casier-tailles button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.casier-tailles svg { width: 16px; height: 16px }
+/* Pendant le rangement : le contenu dort, tout le bloc se prend à la souris, la barre se prend au doigt. */
+.ranger .casier, .ranger .casier > .pane > .pane-h { cursor: grab }
+.casiers:not(.ranger) .pane-h:hover h3 { text-decoration: underline; text-underline-offset: 3px }
+.ranger .casier > .pane > :not(.pane-h) { pointer-events: none; opacity: .55 }
+.ranger .casier > .pane > .pane-h { padding-left: 62px; min-height: 34px; touch-action: none }
+.ranger .casier > .pane > .pane-h > :not(h3) { display: none }
+.plateau {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding: 12px 14px;
+  border: 1.5px dashed var(--line-2); background: var(--panel); color: var(--ink-2);
+}
+.plateau p { margin: 0; flex: 1 1 320px }
+.plateau .caches { flex-basis: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.erreurs { display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 0 }
+.top .ranger { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); padding: 7px 12px; font-weight: 600 }
+.top .ranger[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.toast.annulable { display: flex; align-items: center; gap: 12px; width: max-content }
+.encours .cards { display: flex; flex-direction: column; gap: 12px }
+.blocerr .d { color: var(--fault) }
+
+/* ---------- SESSION (pleine page) ---------- */
+.back { display: inline-flex; align-items: center; gap: 8px; background: var(--raised); border: 1.5px solid var(--line-2); border-radius: var(--r); padding: 6px 12px; font-weight: 600; box-shadow: 1px 1px 0 var(--line) }
+canvas.minic { width: 34px; height: 34px; flex: none }
+.title { display: flex; align-items: center; gap: 10px; min-width: 0 }
+.title b { font-family: var(--fd); font-weight: 400; font-size: 15.75px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.title .where { color: var(--ink-3); white-space: nowrap }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--flag); color: var(--flag); font-weight: 600; font-size: 11.5px }
+.pill.calm { border-color: var(--line-2); color: var(--ink-2) }
+.others {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r); margin-left: auto;
+  background: var(--flag-wash); border: 1.5px solid var(--flag); color: var(--ink); font-weight: 600; white-space: nowrap;
+}
+.others .n { background: var(--flag); color: var(--flag-ink); border-radius: 99px; padding: 0 7px }
+.top .cmd.sm { margin-left: 0; width: 260px }
+/* Une session tient dans l'écran : .app prend exactement la hauteur de l'écran, .sess le reste sous la barre ;
+   la vue Full défile à l'intérieur (ses colonnes peuvent défiler chacune de leur côté avec height: 100%). */
+.app.full, .app.immersive { height: 100vh; height: 100dvh; min-height: 0 }
+.sess { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: auto }
+.sess > * { flex: 1 1 auto; min-height: 0 }
+.top .title .status:empty { display: none }
+.top .title .status { display: inline-flex; align-items: center; gap: 6px }
+.sess > .lost { padding: 40px 24px }
+
+/* ---------- Onglets du bas (téléphone) ---------- */
+/* Les bandes du bas des blocs (Pied) : collées au bas de l'écran, au-dessus des onglets du téléphone */
+.pieds { position: sticky; bottom: 0; z-index: 20; flex: none; margin-top: auto }
+.tabbar { display: none }
+
+/* ---------- Palette ⌘K ---------- */
+.palette-bg { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px }
+.palette { width: min(560px, 100%); background: var(--panel); border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); display: flex; flex-direction: column; max-height: 70vh }
+.palette input { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 0; border-bottom: 1.5px solid var(--line); padding: 12px 14px; outline: none }
+.palette ul { list-style: none; margin: 0; padding: 6px; overflow: auto }
+.palette li button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; background: none; text-align: left }
+.palette li button span { flex: 1 }
+.palette li button small { color: var(--ink-3) }
+.palette li[aria-selected="true"] button { background: var(--raised); outline: 1.5px solid var(--line) }
+.palette .none { padding: 12px 14px; color: var(--ink-3) }
+
+/* ---------- Téléphone : moins de 760 px (maquettes/phone.html) ---------- */
+@media (max-width: 759px) {
+  body { font-size: 13px }
+  canvas.tide { height: 82px; margin: 6px 0 4px }
+  .think { gap: 10px; padding: 10px }
+  .think canvas { width: 120px; height: 28px }
+  .think .tx span { font-size: 11.5px }
+  .run canvas.mini, canvas.mini { width: 120px; height: 18px; margin-top: 4px }
+  svg.i { width: 18px; height: 18px; stroke-width: 1.7 }
+  .top { height: calc(46px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 16px 0; gap: 10px }
+  .top .host, .top .cmd { display: none }
+  .top .ib { display: grid }
+  .brand svg { display: none }
+  .brand { font-size: 15px; flex: 1 }
+  .others { padding: 3px 8px; font-size: 11px; gap: 6px }
+  .others .n { padding: 0 5px; border-radius: 0 }
+  .others .lbl-long { display: none }
+  .back { border: 0; background: none; box-shadow: none; padding: 0; gap: 2px; font-weight: 700 }
+  .top canvas.minic, .top .where, .top .pill { display: none }
+  .top .title { flex: 1; justify-content: center }
+  .top .title svg { display: none }
+
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 16px 40px; border-bottom: 0; background: linear-gradient(180deg, var(--hero), var(--ground) 80%) }
+  .waves { height: 30px }
+  .clockbox { gap: 14px }
+  canvas.clock { width: 88px; height: 88px }
+  .greet h1 { font-size: 19px }
+  .greet h1 .who { display: block }
+  .greet p { margin-top: 4px; font-size: 12px }
+  .hero .atoi { display: none }
+  .atoi-phone { display: flex }
+
+  .sec { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 10px }
+  .sec-h { display: flex; align-items: baseline; gap: 8px }
+  .sec-h h2 { margin: 0; font-family: var(--fd); font-weight: 400; font-size: 14px }
+  .sec-h .n { color: var(--flag) }
+  .sec-h span { color: var(--ink-3); font-size: 11.5px; margin-left: auto }
+
+  .flagitem { padding: 12px }
+  .flagitem .mk { display: none }
+  .flagitem .t { display: flex; gap: 8px; align-items: flex-start; font-weight: 700 }
+  .flagitem .t svg { color: var(--flag); margin-top: 2px; display: inline }
+  .flagitem .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px }
+  .flagitem .btn, .seg .btn { height: 42px; font-size: 13px; font-weight: 700 }
+  .flagitem .acts .btn.ghost { border: 1.5px solid var(--line); background: var(--panel) }
+  .pane { box-shadow: 2px 2px 0 var(--line); padding: 0 12px 12px }
+  .pane-h { margin: 0 -12px 2px; padding: 5px 10px }
+  .pane-h h3 { font-size: 11.5px }
+  .pane.flush { padding: 0 }
+  .pane.flush > .pane-h { margin: 0 }
+
+  .grille { padding: 14px 16px 16px }
+  .erreurs { padding: 14px 16px 0 }
+  .top .ranger { width: 34px; height: 34px; padding: 0; justify-content: center; border-width: 1.5px }
+  .top .ranger span { display: none }
+  .casiers.ranger .casier > .pane > .pane-h { padding-left: 98px; min-height: 44px }
+  .casier-tailles button { min-width: 46px; height: 42px }
+  .ranger .casier-outils { left: 6px; top: 5px; gap: 8px }
+  .ranger .casier-outils button { width: 36px; height: 36px }
+  .ranger .casier-outils button::after { inset: -4px }
+  .ranger .casier-outils button svg { width: 18px; height: 18px; stroke-width: 2 }
+  .running { grid-template-columns: 1fr }
+  .run { min-height: 0 }
+  .app { padding-bottom: calc(64px + env(safe-area-inset-bottom)) }
+
+  /* Plein écran (bloc immersive, ex. terminal) : pas d'onglets en bas, toute la hauteur pour la vue et le clavier. */
+  .app.immersive { padding-bottom: 0 }
+  .app.immersive .tabbar, .app.immersive .pieds { display: none }
+  .pieds { bottom: calc(64px + env(safe-area-inset-bottom)) }
+  .app.full .pieds { bottom: 0 }
+  .app.immersive .sess { padding-bottom: env(safe-area-inset-bottom) }
+  /* Barre rayée compacte : quand une fenêtre a un lien (« agrandir »), le sous-titre laisse la place. */
+  .pane-h:has(.plink) .aside { display: none }
+  .flagitem.caution .t svg { color: var(--caution) }
+  .flagitem.fault .t svg { color: var(--fault) }
+
+  .tabbar {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    border-top: 1.5px solid var(--line); background: var(--panel); padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; font-size: 10.5px; color: var(--ink-3); position: relative }
+  .tabbar button[aria-current="page"] { color: var(--ink); font-weight: 700 }
+  .tabbar button[aria-current="true"] { color: var(--ink); font-weight: 700 }
+  .tabbar .tabplus {
+    position: absolute; right: 8px; bottom: calc(100% + 8px); min-width: 180px; display: flex; flex-direction: column;
+    background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line);
+  }
+  .tabplus button { flex-direction: row; gap: 12px; padding: 0 16px; min-height: 48px; font-size: 13px; color: var(--ink) }
+  .tabplus button + button { border-top: 1.5px solid var(--line) }
+  .tabplus button:active, .tabplus button[aria-current="page"] { background: var(--raised) }
+  .tabbar .bd { position: absolute; top: -4px; left: calc(50% + 6px); background: var(--flag); color: var(--flag-ink); font-size: 10px; font-weight: 700; padding: 0 5px }
+  .palette-bg { padding-top: calc(env(safe-area-inset-top) + 12px) }
+}
+@media (min-width: 760px) {
+  .atoi-phone { display: none }
+}
+@media (max-width: 1100px) and (min-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr) }
+  .flags { grid-template-columns: 1fr 1fr }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+
+/* ---------- Petits ajouts du kit ---------- */
+.btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.acterr { color: var(--fault); font-size: 12px; font-weight: 600 }
+.seg { display: flex; gap: 6px; padding: 10px 12px; border-top: 1.5px solid var(--line) }
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+  background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--line);
+  padding: 10px 14px; max-width: calc(100% - 32px);
+}
+@media (max-width: 759px) { .toast { bottom: calc(80px + env(safe-area-inset-bottom)) } }

@@ -1,0 +1,143 @@
+/* Bloc Cinéma : seulement des jetons du thème (aucune couleur, aucune police à soi). */
+.cine { padding: 16px 24px 40px; display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.sess > .cine { min-height: auto; flex: 0 0 auto }
+.cine h2, .cine h3, .cine h4, .cine-fiche h2 { margin: 0; font-family: var(--fd); font-weight: 400 }
+.cine h4 { font-size: 14px }
+.cine-outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.cine-cherche { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink-3) }
+.cine-cherche:focus-within { outline: 2px solid var(--flag); outline-offset: 2px }
+.cine-cherche input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; outline: none; padding: 8px 0 }
+.cine-cherche input::placeholder { color: var(--ink-3); opacity: 1 }
+.cine-seg { display: flex; border: 1.5px solid var(--line) }
+.cine-seg button { font: inherit; font-size: 12px; color: var(--ink-2); background: var(--panel); border: 0; padding: 6px 12px; min-height: 32px }
+.cine-seg button + button { border-left: 1.5px solid var(--line) }
+.cine-seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+
+.cine-cats { display: flex; gap: 6px; flex-wrap: wrap }
+.cine-cats button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; padding: 5px 10px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); white-space: nowrap }
+.cine-cats button:hover { background: var(--raised) }
+.cine-cats button[aria-current] { background: var(--ink); color: var(--panel) }
+.cine-cats small { color: var(--ink-3) }
+.cine-cats [aria-current] small { color: inherit }
+
+.cine-rangee { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: stretch }
+.cine-rangee > .btn { align-self: center }
+.cine-rangee > header, .cine-demandes > header { display: flex; align-items: baseline; gap: 10px }
+.cine-rangee > header > span, .cine-demandes > header > span { color: var(--ink-3); font-size: 11.5px }
+.cine-rangee .plink, .cine-demandes .plink { margin-left: auto; padding: 0; font-size: 12px; color: var(--ink-2); background: none; border: 0; border-bottom: 1px solid var(--line-2); white-space: nowrap }
+.cine-file { display: flex; gap: 12px; overflow-x: auto; padding: 3px 3px 10px; margin: -3px; scroll-snap-type: x proximity; scroll-padding-left: 3px; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; overscroll-behavior-x: contain }
+.cine-file .cine-affiche { flex: 0 0 132px; scroll-snap-align: start }
+.cine-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 14px 12px }
+.cine-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.cine-titre { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.cine-titre h3 { font-size: 20px }
+
+.cine-affiche { min-width: 0; padding: 0; border: 0; background: none; text-align: left; color: var(--ink); display: flex; flex-direction: column }
+.cine-img { position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; border: 1.5px solid var(--line); background: var(--raised); box-shadow: 2px 2px 0 var(--line); overflow: hidden }
+.cine-img img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: auto }
+.cine-affiche:hover .cine-img { box-shadow: 4px 4px 0 var(--line); transform: translate(-1px, -1px) }
+.cine-affiche:active .cine-img { box-shadow: none; transform: translate(1px, 1px) }
+.cine-affiche b { margin-top: 7px; font-weight: 600; font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.cine-affiche small, .cine-joue small, .cine-demandes small { color: var(--ink-3); font-size: 11.5px }
+.cine-sans { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-family: var(--fd); font-size: 12px; overflow: hidden; overflow-wrap: anywhere }
+.cine-coin { position: absolute; right: 0; top: 0; padding: 4px; display: grid; background: var(--panel); color: var(--ink); border-left: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line) }
+.cine-avance { display: block; height: 7px; background: var(--raised); border: 1.5px solid var(--line) }
+.cine-avance i { display: block; height: 100%; background: var(--calm) }
+.cine-img .cine-avance { position: absolute; inset: auto 0 0; border-width: 1.5px 0 0 }
+
+.cine-mot { margin: 0; color: var(--ink-2) }
+.cine-mot.acterr { color: var(--fault) }
+.cine-joue { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1.5px solid var(--line); background: var(--panel); box-shadow: 1px 1px 0 var(--line) }
+.cine-joue > div { flex: 1; min-width: 0 }
+.cine-joue b, .cine-joue small { display: block }
+.cine-joue .cine-avance { margin-top: 6px }
+.cine-cmd { display: flex; border: 1.5px solid var(--line) }
+.cine-cmd button { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; background: var(--raised); border: 0; font-family: var(--fd) }
+.cine-cmd button + button { border-left: 1.5px solid var(--line) }
+.cine-cmd button:active { background: var(--ink); color: var(--panel) }
+.cine-demandes { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line); background: var(--panel); box-shadow: 1px 1px 0 var(--line) }
+.cine-demande { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 7px 4px; border: 0; background: none; text-align: left }
+.cine-demande:hover { background: var(--raised) }
+.cine-demandes b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cine-demandes .cine-avance { grid-column: 1 / -1 }
+
+.cine-ligne { display: flex; align-items: center; gap: 10px }
+.cine-ligne .cine-demande { flex: 1; min-width: 0 }
+.cine-ligne .btn { flex: none }
+.cine-bloques { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 4px }
+
+.cine-voile { position: fixed; inset: 0; z-index: 40; background: var(--scrim); display: grid; place-items: center; padding: 24px }
+.cine-fiche { position: relative; width: min(820px, 100%); max-height: 100%; overflow: auto; overscroll-behavior: contain; padding: 22px; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); display: flex; flex-direction: column; gap: 16px; outline: none }
+.cine-fiche > * { flex: none }
+.cine-x { position: absolute; right: 8px; top: 8px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel); border: 1.5px solid var(--line) }
+.cine-retour { align-self: flex-start }
+.cine-nom { padding: 0; font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line-2) }
+.cine-nom:hover { border-bottom-color: var(--ink) }
+.cine-file .cine-acteur { flex: 0 0 96px }
+.cine-acteur small { line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.cine-faits { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px }
+.cine-faits dt { color: var(--ink-3) }
+.cine-faits dd { margin: 0; overflow-wrap: anywhere }
+.cine-faits small { display: block; color: var(--ink-3); font-size: 11.5px }
+.cine-bio { display: flex; flex-direction: column; gap: 8px; align-items: flex-start }
+.cine-bio .cine-resume { white-space: pre-line }
+.cine-bio .court { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden }
+.cine-attente { margin: 40px 48px }
+.cine-bande { width: 100%; aspect-ratio: 16 / 9; border: 1.5px solid var(--line); background: var(--night); margin-top: 34px }
+.cine-tete { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: start }
+.cine-tete > div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start }
+.cine-fiche h2 { font-size: 24px; line-height: 1.2; padding-right: 44px; overflow-wrap: anywhere }
+.cine-infos, .cine-slogan, .cine-resume, .cine-gens { margin: 0; color: var(--ink-2) }
+.cine-slogan { color: var(--ink-3) }
+.cine-resume { font-size: 14px; line-height: 1.6; max-width: 70ch; color: var(--ink) }
+.cine-teles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2) }
+.cine-teles label { display: flex; align-items: center; gap: 8px }
+.cine-teles select { font: inherit; color: var(--ink); background: var(--raised); border: 1.5px solid var(--line); border-radius: var(--r); padding: 5px 8px; max-width: 220px }
+.cine-saisons { margin: 0; padding: 10px 14px 14px; border: 1.5px solid var(--line); min-width: 0; display: flex; flex-direction: column; gap: 4px }
+.cine-saisons legend { font-family: var(--fd); padding: 0 6px }
+.cine-saisons label { display: flex; align-items: center; gap: 10px; min-height: 32px }
+.cine-saisons label span { flex: 1 }
+.cine-saisons small { color: var(--ink-3) }
+.cine-saisons input { width: 16px; height: 16px; accent-color: var(--ink) }
+.cine-saison { display: flex; align-items: center; gap: 10px }
+.cine-saison label { flex: 1; min-width: 0 }
+.cine-saison label span { flex: 1 0 auto; max-width: 60% }
+.cine-saison label small { min-width: 0; margin-left: auto; text-align: right }
+.cine-saison .btn { flex: none }
+.cine-episodes { list-style: none; margin: 4px 0 10px; padding: 0; display: flex; flex-direction: column }
+.cine-episodes li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; padding: 12px 0; border-top: 1.5px dashed var(--line-2) }
+.cine-episodes .cine-img { aspect-ratio: 16 / 9; align-self: start }
+.cine-episodes b { display: block; font-weight: 600; overflow-wrap: anywhere }
+.cine-episodes p { margin: 6px 0 0; line-height: 1.5; color: var(--ink-2) }
+.cine-avis { border-top: 1.5px dashed var(--line-2); padding-top: 12px }
+
+@media (max-width: 760px) {
+  .cine { padding: 12px 14px 24px }
+  .cine-cherche { flex-basis: 100% }
+  .cine-cherche input, .cine-teles select { font-size: 16px }
+  .cine-outils .btn, .cine-seg { flex: 1 }
+  .cine-seg { flex-basis: 100% }
+  .cine-seg button { flex: 1; min-height: 38px }
+  .cine-outils .btn { min-height: 38px }
+  .cine-demande { grid-template-columns: minmax(0, 1fr) }
+  .cine-cats { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; scrollbar-width: none }
+  .cine-cats button { min-height: 36px }
+  .cine-file { margin: -3px -14px; padding: 3px 14px 10px; scroll-padding-left: 14px }
+  .cine-file .cine-affiche { flex-basis: 112px }
+  .cine-grille { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .cine-joue { flex-wrap: wrap }
+  .cine-joue > div { flex-basis: 70% }
+  .cine-voile { padding: 0; place-items: stretch }
+  .cine-fiche { border: 0; box-shadow: none; padding: calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)) }
+  .cine-x { top: calc(8px + env(safe-area-inset-top)) }
+  .cine-episodes li { grid-template-columns: 104px minmax(0, 1fr) }
+  .cine-episodes p { grid-column: 1 / -1 }
+  .cine-episodes li > div { display: contents }
+  .cine-episodes li > div > span { grid-column: 2 }
+  .cine-tete { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 14px }
+  .cine-tete > div { display: contents }
+  .cine-tete > div > * { grid-column: 1 / -1 }
+  .cine-fiche h2 { grid-column: 2; font-size: 19px }
+  .cine-tete .cine-img { grid-row: 1 / span 2 }
+  .cine-infos { grid-column: 2 !important }
+}

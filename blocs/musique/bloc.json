@@ -1,0 +1,7 @@
+{
+  "name": "musique",
+  "title": "Musique",
+  "icon": "play",
+  "order": 40,
+  "enabled": false
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Orbite, le centre de contrôle de monserveur
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/orbite
+ExecStart=%h/.local/share/fnm/aliases/default/bin/node --import tsx %h/orbite/server/src/main.ts
+Environment=NODE_ENV=production
+Environment=PATH=%h/.local/share/fnm/aliases/default/bin:/usr/local/bin:/usr/bin:/bin
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

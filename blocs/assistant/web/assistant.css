@@ -1,0 +1,68 @@
+/* Le bouton de la barre du haut */
+.as-haut { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink) }
+.as-haut:hover { background: var(--raised) }
+
+/* La grande barre de la Maison */
+.as-accueil { display: flex; padding: 12px 24px; background: var(--ground); border-bottom: 1.5px solid var(--line) }
+.as-accueil button { height: 46px; border: 1.5px solid var(--line); font-size: 14px }
+.as-parle { display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 0 18px; background: var(--deep); color: var(--foam); font-weight: 700 }
+.as-parle:hover { filter: brightness(1.1) }
+.as-ecris { flex: 1; min-width: 0; padding: 0 14px; background: var(--panel); color: var(--ink-2); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.as-parle + .as-ecris { border-left: 0 }
+.as-ecris:hover { background: var(--raised) }
+
+/* La dictée dans une boîte de message */
+.as-micro { position: relative; display: grid }
+.as-micro button { position: relative; overflow: hidden }
+.as-on { background: var(--deep) !important; color: var(--foam) !important }
+.as-on svg { position: relative; z-index: 1 }
+.as-jauge { position: absolute; inset: 0; background: var(--mid); transform-origin: bottom; transition: transform .09s linear }
+.as-points { font-weight: 700 }
+.as-bulle { position: absolute; right: 0; bottom: calc(100% + 10px); width: max-content; max-width: min(260px, 70vw); z-index: 5; padding: 8px 10px; background: var(--panel); border: 1.5px solid var(--fault); color: var(--ink); font-size: 12px }
+
+/* Le panneau */
+.as-fond { position: fixed; inset: 0; z-index: 55; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px }
+.as-panneau { width: min(520px, 100%); max-height: 76vh; display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 4px 4px 0 var(--line) }
+.as-panneau header { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-bottom: 1.5px solid var(--line) }
+.as-panneau header b { font-family: var(--fd); font-weight: 400; font-size: 14px; margin-right: auto }
+.as-lien { background: none; border: 0; padding: 8px 4px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px }
+.as-x { display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none }
+.as-fil { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 18px; font-size: 13.5px }
+.as-fil:empty { display: none }
+.as-fil p { margin: 0 }
+.as-vide { display: flex; flex-direction: column; align-items: flex-start; gap: 8px }
+.as-vide p { color: var(--ink-2) }
+.as-vide button { text-align: left; padding: 8px 11px; border: 1.5px solid var(--line-2); background: var(--raised) }
+.as-tour { display: flex; flex-direction: column; gap: 8px }
+.as-moi { align-self: flex-end; max-width: 88%; padding: 7px 11px; background: var(--raised); border: 1.5px solid var(--line-2); white-space: pre-wrap; overflow-wrap: anywhere }
+.as-dit { white-space: pre-wrap; overflow-wrap: anywhere }
+.as-pense { color: var(--ink-3) }
+.as-etape { display: flex; align-items: flex-start; gap: 9px; flex-wrap: wrap }
+.as-etape > svg { margin-top: 3px; color: var(--ink-3) }
+.as-etape > span:nth-child(2) { flex: 1; min-width: 60%; white-space: pre-wrap; overflow-wrap: anywhere }
+.as-etape.fait > svg { color: var(--calm) }
+.as-etape.rate > svg { color: var(--fault) }
+.as-etape.attend > svg { color: var(--flag) }
+.as-etape.non { color: var(--ink-3) }
+.as-etape .btns { flex-basis: 100%; padding-left: 24px }
+.as-bas, .as-ecoute { display: flex; align-items: flex-end; gap: 10px; padding: 10px; border-top: 1.5px solid var(--line) }
+.as-ecoute { align-items: center; min-height: 63px }
+.as-ecoute [role="status"] { flex: 1; color: var(--ink-2) }
+.as-bas textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: none; background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; padding: 10px 4px }
+.as-bas textarea::placeholder { color: var(--ink-3) }
+.as-gros { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink) }
+.as-gros:disabled { opacity: .45; cursor: default }
+.as-barres { display: flex; align-items: center; gap: 4px; height: 34px }
+.as-barres i { width: 4px; height: 100%; background: var(--mid); transition: transform .09s linear }
+
+@media (max-width: 759px) {
+  .as-accueil { padding: 10px 16px }
+  .as-accueil button { height: 50px }
+  .as-parle { padding: 0 14px }
+  .as-fond { padding: 0; align-items: flex-end }
+  .as-panneau { max-height: 78dvh; border-width: 1.5px 0 0; box-shadow: none; padding-bottom: env(safe-area-inset-bottom) }
+  .as-bas textarea { font-size: 16px }
+  .as-lien { padding: 12px 6px }
+  .as-x { width: 42px; height: 42px }
+  .as-gros { width: 48px; height: 48px }
+}

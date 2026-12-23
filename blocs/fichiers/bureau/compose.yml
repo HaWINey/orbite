@@ -1,0 +1,30 @@
+# Collabora : ouvre et modifie Word, Excel et PowerPoint pour le bloc Fichiers (server/bureau.ts).
+# Aucun port publié et aucun accès à Internet (réseau interne). Lui parle : Orbite seulement, par le pont 10.200.6.1.
+name: orbite-bureau
+services:
+  collabora:
+    image: collabora/code:26.04.7.1.1@sha256:4bd55e0ce1d019bd491c661136c69eac51d8e2d0b273ce3d3da33f54f2fc798d
+    container_name: orbite-bureau
+    restart: unless-stopped
+    mem_limit: 2500m
+    cpus: 4
+    pids_limit: 600
+    environment:
+      aliasgroup1: http://10.200.6.1:7795
+      dictionaries: fr en
+      # home_mode : réglage prévu pour la maison (10 documents ouverts à la fois), sans fenêtre d'accueil ni sondage.
+      extra_params: >-
+        --o:ssl.enable=false --o:ssl.termination=true --o:logging.level=warning --o:mount_jail_tree=false
+        --o:home_mode.enable=true --o:welcome.onboarding.enable=false --o:admin_console.enable=false --o:fetch_update_check=0 --o:allow_update_popup=false
+        --o:num_prespawn_children=1 --o:per_document.limit_store_failures=0
+    networks:
+      bureau:
+        ipv4_address: 10.200.6.11
+    logging:
+      options: { max-size: 5m, max-file: '2' }
+networks:
+  bureau:
+    name: orbite-bureau
+    internal: true
+    ipam:
+      config: [{ subnet: 10.200.6.0/24, gateway: 10.200.6.1 }]

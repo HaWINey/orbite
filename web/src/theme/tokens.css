@@ -1,0 +1,88 @@
+/*
+ * Lagon · Mac : les jetons du thème. C'est le SEUL fichier qui contient des couleurs.
+ * Les composants et les blocs n'utilisent que ces jetons (var(--…)).
+ * Copié de maquettes/lagon.html ([data-t="mac"] devient :root), avec les 7 moments de la journée
+ * (heure du Québec, posés par data-phase sur <html>) et « un peu de blanc » à toute heure.
+ */
+:root {
+  /* Midi : la base */
+  --ground: #f4fbfb; --panel: #ffffff; --raised: #eaf7f7; --line: #0b2a3a; --line-2: #0b2a3a;
+  --ink: #0b2a3a; --ink-2: #24485a; --ink-3: #4f6f7d;
+  --flag: #ff5a3c; --flag-ink: #ffffff; --fault: #c8102e; --caution: #a86400; --calm: #0b8f7a;
+  --deep: #0a5f80; --mid: #16a9bd; --light: #6fe3dc; --foam: #ffffff;
+  --sky: #bfeef3; --sky-2: #e9fbfb; --night: #0b2a3a; --sun: #ffb347; --rim: #0b2a3a; --rim-2: #6fe3dc;
+  --stripe: #16a9bd; --hero: #dff7f7;
+
+  /* Un peu de blanc à toute heure : la barre du haut (barre de menus du Mac) */
+  --bar: #ffffff; --bar-raised: #f2f7f8; --bar-ink: #0b2a3a; --bar-ink-2: #24485a; --bar-ink-3: #4f6f7d; --bar-line: #0b2a3a;
+  /* … la carte principale « À toi » et le titre des fenêtres (blancs le soir et la nuit) */
+  --lead-bg: var(--panel); --lead-raised: var(--raised); --lead-ink: var(--ink); --lead-ink-2: var(--ink-2); --lead-line: var(--line);
+  --title-bg: var(--panel); --title-ink: var(--ink);
+
+  /* Ombres « un pixel » et voiles (dérivés des jetons) */
+  --flag-wash: color-mix(in srgb, var(--flag) 12%, transparent);
+  --flag-halo: color-mix(in srgb, var(--flag) 18%, transparent);
+  --calm-wash: color-mix(in srgb, var(--calm) 12%, transparent);
+  --fault-wash: color-mix(in srgb, var(--fault) 12%, transparent);
+  --scrim: color-mix(in srgb, var(--night) 45%, transparent);
+
+  /* Typo */
+  --f: "Geist Mono", ui-monospace, monospace;
+  --fd: "Silkscreen", "Geist Mono", monospace;
+  --r: 0px;
+  color-scheme: light;
+}
+
+:root[data-phase="aube"] {
+  --ground: #f6eff3; --panel: #fffafc; --raised: #f9eef3; --line: #2a2547; --line-2: #2a2547;
+  --ink: #2a2547; --ink-2: #4a4568; --ink-3: #66627f;
+  --deep: #4b6ea8; --mid: #7fa8d8; --light: #bfe0f0; --foam: #ffffff; --sky: #f6c6c9; --sky-2: #fde7d6;
+  --night: #2a2547; --rim: #2a2547; --rim-2: #7fa8d8;
+  --flag: #e8472f; --caution: #9a5c00; --fault: #c8102e; --calm: #1d7f6a; --stripe: #c99ab8; --hero: #fbe1e3;
+  color-scheme: light;
+}
+:root[data-phase="matin"] {
+  --ground: #f1f9fb; --panel: #ffffff; --raised: #e8f5f8; --line: #0b2a3a; --line-2: #0b2a3a;
+  --ink: #0b2a3a; --ink-2: #24485a; --ink-3: #4f6f7d;
+  --deep: #0e6a90; --mid: #2bb0c4; --light: #8be3dc; --foam: #ffffff; --sky: #bfe2f5; --sky-2: #fdf2e9;
+  --night: #0b2a3a; --rim: #0b2a3a; --rim-2: #8be3dc; --flag: #ff5a3c; --stripe: #2bb0c4; --hero: #e1f4f8;
+  color-scheme: light;
+}
+:root[data-phase="midi"] { --stripe: #16a9bd; --hero: #dff7f7; }
+:root[data-phase="aprem"] {
+  --ground: #fbf6ec; --panel: #fffdf8; --raised: #f7eedd; --line: #1d2a3a; --line-2: #1d2a3a;
+  --ink: #1d2a3a; --ink-2: #3a4a5c; --ink-3: #5e6b78;
+  --deep: #0d5f86; --mid: #1aa0b8; --light: #6fdad3; --sky: #ffd8a8; --sky-2: #fff1d6;
+  --night: #1d2a3a; --rim: #1d2a3a; --rim-2: #ffb347; --flag: #e8472f; --stripe: #e0a25a; --hero: #fdebd2;
+  color-scheme: light;
+}
+:root[data-phase="crepuscule"] {
+  --ground: #f2e4ee; --panel: #fbf4f8; --raised: #efdce8; --line: #2b1f3f; --line-2: #2b1f3f;
+  --ink: #2b1f3f; --ink-2: #4b3d60; --ink-3: #6c5d80;
+  --deep: #3d3f8a; --mid: #7a5fb0; --light: #c9a6e6; --foam: #fff1f6; --sky: #ff8a6a; --sky-2: #ffc27a;
+  --night: #2b1f3f; --rim: #2b1f3f; --rim-2: #c96a8a; --flag: #e8472f; --caution: #9a5c00; --stripe: #c96a8a; --hero: #f9d3cf;
+  color-scheme: light;
+}
+:root[data-phase="soir"] {
+  --ground: #13243a; --panel: #18304c; --raised: #1f3a5a; --line: #9fd8e0; --line-2: #9fd8e0;
+  --ink: #e9f6f8; --ink-2: #b7d3dc; --ink-3: #8fb0bd;
+  --deep: #0b4566; --mid: #168aa3; --light: #4fd0ca; --foam: #e9fffd; --sky: #2a2f6b; --sky-2: #6a3f7a;
+  --night: #0b1a2c; --rim: #e9f6f8; --rim-2: #4fd0ca;
+  --flag: #ff6f59; --flag-ink: #ffffff; --caution: #ffd166; --fault: #ff5a6a; --calm: #5fe3b6;
+  --stripe: #ffffff; --hero: #1c3557;
+  --lead-bg: #ffffff; --lead-raised: #eef5f6; --lead-ink: #0b2a3a; --lead-ink-2: #24485a; --lead-line: #0b2a3a;
+  --title-bg: #ffffff; --title-ink: #0b2a3a;
+  color-scheme: dark;
+}
+:root[data-phase="nuit"] {
+  --ground: #0a1626; --panel: #0f2034; --raised: #152a44; --line: #7fb8c4; --line-2: #7fb8c4;
+  --ink: #e6f3f6; --ink-2: #b0cad3; --ink-3: #86a3ae;
+  --deep: #08344f; --mid: #0f6f88; --light: #2fa9a8; --foam: #cdeff0; --sky: #06111f; --sky-2: #0b2236;
+  --night: #050c16; --rim: #e6f3f6; --rim-2: #2fa9a8;
+  --flag: #ff6f59; --flag-ink: #ffffff; --caution: #ffd166; --fault: #ff5a6a; --calm: #5fe3b6;
+  --stripe: #b9cdd4; --hero: #0f2238;
+  --bar: #e9f0f2; --bar-raised: #dde7ea;
+  --lead-bg: #e9f0f2; --lead-raised: #dde7ea; --lead-ink: #0b2a3a; --lead-ink-2: #24485a; --lead-line: #0b2a3a;
+  --title-bg: #e9f0f2; --title-ink: #0b2a3a;
+  color-scheme: dark;
+}

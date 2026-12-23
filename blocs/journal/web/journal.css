@@ -1,0 +1,66 @@
+/* Bloc Journal : seulement des jetons du thème (aucune couleur, aucune police à soi). */
+.sess > .jr-cadre { min-height: auto; flex: 0 0 auto }
+.jr-cadre { min-width: 0; background: var(--ground) }
+.jr-in { max-width: 1120px; margin: 0 auto; padding-inline: 20px }
+.jr-entete, .jr-pied { background: var(--panel) }
+.jr-ciel { display: block; width: 100%; height: auto; image-rendering: pixelated; border-bottom: 2px solid var(--line) }
+.jr-entete .jr-in { padding-block: 24px }
+.jr h1, .jr h2 { margin-block: 0; font-family: var(--fd); font-weight: 400; line-height: 1.1; color: var(--ink) }
+.jr h1 { font-size: clamp(26px, 5vw, 46px) }
+.jr h2 { font-size: clamp(20px, 3vw, 30px) }
+.jr-entete p { margin: 10px 0 0; max-width: 70ch; font-size: 15px; line-height: 1.6; color: var(--ink-2) }
+.jr nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
+.jr nav .btn { min-height: 40px }
+.jr-bande { background: var(--hero); border-block: 2px solid var(--line) }
+.jr-bande .jr-in { padding-block: 14px }
+.jr article { min-width: 0 }
+.jr-une, .jr-article { padding-block: 30px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 12px 40px }
+.jr-article { border-top: 2px solid var(--line) }
+.jr h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--ink); text-wrap: balance }
+.jr-une h3 { font-size: clamp(23px, 3.4vw, 33px); line-height: 1.14 }
+.jr-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2) }
+.jr-src a { color: var(--ink); text-underline-offset: 3px }
+.jr figure { margin: 16px 0 0 }
+.jr figure img { display: block; width: 100%; height: auto; border: 2px solid var(--line); background: var(--raised); image-rendering: auto }
+.jr figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--ink-3) }
+.jr-une figure { grid-column: 1 / -1; margin: 0 0 10px }
+.jr-une figure img { aspect-ratio: 21 / 9; object-fit: cover }
+.jr-txt { max-width: 66ch; font-size: 15.5px; line-height: 1.7; color: var(--ink) }
+.jr-txt p { margin: 0 0 1em }
+.jr-txt .jr-toi { padding: 12px 14px; border: 2px solid var(--line); background: var(--panel) }
+.jr-brefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 36px; padding-block: 30px; border-top: 2px solid var(--line) }
+.jr-brefs figure { margin: 0 0 12px }
+.jr-brefs figure img { aspect-ratio: 16 / 9; object-fit: cover }
+.jr-brefs h3 { font-size: 17px }
+.jr-brefs .jr-txt { margin-top: 10px; font-size: 14.5px }
+.jr-pouces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.jr-pouces button { font: inherit; font-size: 12px; min-height: 36px; padding: 4px 12px; color: var(--ink-2); background: none; border: 1.5px solid var(--line) }
+.jr-pouces button:hover { background: var(--raised) }
+.jr-pouces button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
+.jr-pied { border-top: 2px solid var(--line); font-size: 13px; color: var(--ink-2) }
+.jr-pied .jr-in { padding-block: 8px 28px }
+
+.jr-carte { display: flex; flex-direction: column; gap: 9px; color: var(--ink); text-decoration: none }
+.jr-carte img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1.5px solid var(--line); background: var(--raised); image-rendering: auto }
+.jr-carte-une { font-size: 16px; line-height: 1.3; text-wrap: balance }
+.jr-carte-titre { padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.4 }
+.jr-carte-titre small { display: block }
+.jr-carte small { color: var(--ink-3); font-size: 11.5px }
+.jr-carte:hover .jr-carte-une { text-decoration: underline; text-underline-offset: 3px }
+.jr-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-2) }
+
+.jr-archives { max-width: 860px; margin: 0 auto; padding: 16px 20px 40px }
+.jr-cherche { width: 100%; font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; margin-bottom: 8px; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line) }
+.jr-ancien { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none }
+.jr-ancien img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border: 1.5px solid var(--line); image-rendering: auto }
+.jr-ancien b, .jr-ancien span span { display: block }
+.jr-ancien span span { margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--ink-2) }
+.jr-ancien:hover { background: var(--raised) }
+@media (max-width: 760px) {
+  .jr-une, .jr-article { grid-template-columns: minmax(0, 1fr) }
+  .jr-une figure img { aspect-ratio: 3 / 2 }
+}
+/* Sur la Maison, la photo prend la place qui reste ; en Petit, les titres seulement. */
+.casier .jr-carte { flex: 1 0 auto }
+.casier .jr-carte img { flex: 1 1 120px; height: 0; min-height: 120px; aspect-ratio: auto }
+.casier[data-h="1"] .jr-carte img { display: none }

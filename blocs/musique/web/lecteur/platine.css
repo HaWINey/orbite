@@ -1,0 +1,9 @@
+/* La main sur le disque */
+.musl-prise { position: absolute; left: 5%; top: 12%; width: 76%; height: 76%; border-radius: 50%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.musl-prise.tenu { cursor: grabbing }
+@media (prefers-reduced-motion: no-preference) {
+  .musl-disque.glitch { animation: musl-glitch .11s steps(1) 8 }
+  .musl-disque.glitch .musl-etiquette { animation: musl-tranche .165s steps(1) infinite }
+}
+@keyframes musl-glitch { 0% { transform: translate(-2.4%, 0) } 34% { transform: translate(1.8%, -1.2%) } 67% { transform: translate(-.6%, 1.4%) } }
+@keyframes musl-tranche { 0% { translate: 9% 0 } 34% { translate: -7% 0; filter: invert(1) } 67% { translate: 3% -4% } }

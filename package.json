@@ -1,0 +1,19 @@
+{
+  "name": "orbite",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --import tsx server/src/main.ts",
+    "dev": "ORBITE_DEV=1 node --import tsx server/src/main.ts",
+    "test": "npm test -w server && npm test -w web",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "build": "npm run build -w web"
+  }
+}

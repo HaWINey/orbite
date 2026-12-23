@@ -1,0 +1,284 @@
+/* Bloc Claude : la session pleine page (maquettes/lagon.html?t=mac&v=session, phone.html?v=session|reflexion).
+   Aucune couleur à soi : seulement les jetons du thème. */
+
+.cl-running .run pre .hi { color: var(--ink-2) }
+.cl-running .run pre span { display: inline }
+/* La fiche : le cadre est sur .cl-tile, pour contenir la tuile (un bouton) et « Supprimer » (un autre bouton). */
+.cl-tile { display: flex; flex-direction: column; min-width: 0; min-height: 120px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--raised); box-shadow: 2px 2px 0 var(--line); transition: border-color .15s, transform .15s }
+.cl-tile:hover { transform: translateY(-1px) }
+.cl-tile.needs { border-color: var(--flag); box-shadow: 2px 2px 0 var(--flag) }
+.cl-tile > .run, .cl-tile > .run.needs { flex: 1 1 auto; width: 100%; min-height: 0; padding-bottom: 4px; border: 0; background: none; box-shadow: none; transform: none }
+.cl-tdel { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 8px 8px }
+.cl-tdel > .btn { border-color: transparent; color: var(--ink-3); font-weight: 400; padding: 4px 6px }
+.cl-tdel > .btn:hover { color: var(--fault) }
+.cl-tdel > .confirm { flex: 1 1 100% }
+
+.cl-full { flex: 1; display: flex; flex-direction: column; min-height: 0 }
+/* .sess (cœur) tient dans l'écran : la conversation défile à l'intérieur, « Écris à Claude » reste visible. */
+
+/* Onglets */
+.tabs.cl-tabs { display: flex; align-items: flex-end; gap: 2px; padding: 0 24px; border-bottom: 1.5px solid var(--line); background: var(--ground); flex: none }
+.cl-tabs .tab { background: none; border: 0; padding: 0 12px; height: 44px; display: flex; align-items: center; gap: 8px; color: var(--ink-3); border-bottom: 2px solid transparent; margin-bottom: -1.5px; font-weight: 600 }
+.cl-tabs .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink) }
+.cl-tabs .tab[aria-expanded="true"] { color: var(--ink) }
+.cl-tabs .tab .ct { font-size: 10.5px; border: 1px solid var(--line-2); border-radius: 99px; padding: 0 6px }
+.cl-pill { margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px }
+.cl-infos { margin-left: auto; align-self: center; height: 28px; padding: 0 10px; font: inherit; font-size: 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); white-space: nowrap }
+.cl-pill + .cl-infos { margin-left: 10px }
+.cl-pdot { width: 6px; height: 6px }
+
+/* Corps : conversation | colonne d'infos (ou aperçu) */
+.sbody.cl-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 240px; min-height: 0 }
+.cl-full.sans-infos .cl-body { grid-template-columns: minmax(0, 1fr) }
+.cl-full.sans-infos .convo-wrap, .cl-full.sans-infos .cl-files { border-right: 0 }
+.cl-full.with-preview .cl-body { grid-template-columns: minmax(0, 1fr) minmax(340px, 44%) }
+.cl-body .convo-wrap { display: flex; flex-direction: column; min-height: 0; border-right: 1.5px solid var(--line) }
+.cl-body .convo { flex: 1; overflow: auto; padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 20px; align-items: center; overscroll-behavior: contain }
+.cl-body .convo > .empty { width: 100% }
+
+.cl-body .turn { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; width: 100% }
+.cl-body .turn .who { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--raised); border: 1.5px solid var(--line-2); color: var(--ink-2) }
+.cl-body .turn .who svg.i { width: 12px; height: 12px }
+.cl-body .turn .body { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.cl-body .turn p { margin: 0; color: var(--ink-2); line-height: 1.7; font-size: 13px }
+/* Trois niveaux : l’utilisateur (bulle foncée à droite), la réponse de Claude (carte claire), le travail (pâle, replié). */
+.cl-body .turn.me { grid-template-columns: minmax(0, 1fr); margin-top: 12px }
+.cl-body .turn.me .body { align-items: flex-end; gap: 4px }
+.cl-body .turn.me p { max-width: 80%; padding: 10px 14px; background: var(--ink); color: var(--ground); font-weight: 500; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere }
+.cl-answer { padding: 14px 16px; border: 1.5px solid var(--line); border-left: 6px solid var(--calm); background: var(--panel); box-shadow: 2px 2px 0 var(--line); min-width: 0 }
+.cl-answer .cl-md { color: var(--ink); font-size: 14px }
+.cl-say { min-width: 0 }
+.cl-body .turn .cl-md p { margin: 0 0 10px; color: inherit; font-size: inherit }
+.cl-body .turn .cl-md p:last-child { margin-bottom: 0 }
+.cl-steps > summary { cursor: pointer; width: fit-content; padding: 2px 0; color: var(--ink-3); font-size: 12px }
+.cl-steps > summary:hover { color: var(--ink) }
+.cl-nbad { color: var(--fault) }
+.cl-stepsin { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-left: 12px; border-left: 1px solid color-mix(in srgb, var(--line-2) 35%, transparent) }
+.cl-body .turn time { font-size: 11px; color: var(--ink-3) }
+
+/* Étapes */
+.cl-body .step { display: flex; align-items: center; gap: 8px; color: var(--ink-3); font-size: 12px; min-width: 0 }
+.cl-body .step > svg.i { color: var(--calm); flex: none }
+.cl-body .step .cl-bad, .cl-body .step.bad > svg.i { color: var(--fault) }
+.cl-body .step .cl-wait { color: var(--ink-2) }
+.cl-body .step .cl-idle { color: var(--ink-3) }
+.cl-steptx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.cl-steptx code { font: inherit; color: var(--ink-2) }
+.cl-dim { color: var(--ink-3) }
+.cl-tag { flex: none; font-size: 10.5px; border: 1px solid var(--line-2); border-radius: 99px; padding: 0 6px; color: var(--ink-2) }
+.cl-end { opacity: .85 }
+
+.cl-out { padding-left: 23px; font-size: 12px }
+.cl-out summary { cursor: pointer; color: var(--ink-3) }
+.cl-out pre { margin: 6px 0 0; font: inherit; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto }
+
+.cl-todo { list-style: none; margin: 0; padding: 8px 12px; border: 1.5px dashed var(--line-2); display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ink-2) }
+.cl-todo li { display: flex; gap: 8px }
+.cl-todo li.completed { color: var(--ink-3); text-decoration: line-through }
+.cl-todo li.in_progress { color: var(--ink); font-weight: 600 }
+
+/* Diffs */
+.cl-body .diff { border: 1.5px solid var(--line); background: var(--panel); box-shadow: 2px 2px 0 var(--line); overflow: hidden }
+.cl-body .diff header { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1.5px solid var(--line); color: var(--ink-2); font-size: 12px }
+.cl-body .diff header .file { flex: 1; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.cl-body .diff .pl, .files .pl { color: var(--calm) }
+.cl-body .diff .mi { color: var(--fault) }
+.cl-body .diff pre { margin: 0; padding: 8px 0; font: inherit; font-size: 12px; line-height: 1.75; overflow-x: auto }
+.cl-body .diff pre span { display: block; padding: 0 12px; white-space: pre }
+.cl-body .diff .a { background: var(--calm-wash); color: var(--ink) }
+.cl-body .diff .r { background: var(--fault-wash); color: var(--ink-2) }
+.cl-body .diff .c { color: var(--ink-3) }
+.cl-body .diff .h { color: var(--ink-3); font-style: italic; border-top: 1px dashed var(--line-2); border-bottom: 1px dashed var(--line-2); margin: 4px 0 }
+.cl-more, .cl-link { background: none; border: 0; padding: 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; font-size: 12px }
+.cl-more { display: block; width: 100%; padding: 6px 12px; text-align: left; border-top: 1.5px solid var(--line) }
+
+/* Permission : le corail (seulement ici) */
+.cl-body .ask { border: 1.5px solid var(--flag); background: var(--flag-wash); box-shadow: 3px 3px 0 var(--flag); padding: 13px 15px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.cl-body .ask .q { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 2px }
+.cl-body .ask .q b { font-weight: 700; color: var(--ink) }
+.cl-body .ask .q > span { color: var(--ink-2); font-size: 12px }
+.cl-body .ask code { font: inherit; color: var(--flag); font-weight: 700 }
+.cl-askl { display: block; color: var(--ink-3) }
+
+/* Claude réfléchit : calme */
+.cl-body .think { background: var(--calm-wash); border: 1.5px solid var(--calm) }
+.cl-body .think .tx > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere }
+.cl-live { margin: 0; font: inherit; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px dashed var(--line-2); padding: 2px 0 2px 10px; max-height: 10em; overflow: hidden }
+.cl-hint { font-size: 12px !important; color: var(--ink-3) !important }
+
+/* Sous-agents : l'encadré sous la conversation, et le panneau d'un agent */
+.cl-agents { width: 100%; flex: none; border: 1.5px solid var(--calm); background: var(--calm-wash) }
+.cl-agents header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 9px 12px; font-size: 12px; color: var(--ink-2) }
+.cl-agents header b { color: var(--ink) }
+.cl-agents header canvas.mini { width: 56px; height: 8px; margin: 0 }
+.cl-agents ul { list-style: none; margin: 0; padding: 0 }
+.cl-agent { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; width: 100%; min-height: 40px; padding: 7px 12px; border: 0; border-top: 1px dashed var(--line-2); background: var(--panel); color: var(--ink); font: inherit; font-size: 12.5px; text-align: left }
+.cl-agent:hover, .cl-agent[aria-pressed="true"] { background: var(--raised) }
+.cl-agent b, .cl-agent span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.cl-agent span { grid-column: 2 / -1; font-size: 11.5px; color: var(--ink-3) }
+.cl-agent time { font-size: 11.5px; color: var(--ink-3) }
+.cl-agent svg.i { width: 13px; height: 13px; color: var(--calm) }
+.cl-agent.stopped svg.i { color: var(--fault) }
+.cl-agent:not(.working) b { font-weight: 400; color: var(--ink-2) }
+.cl-vif { width: 7px; height: 7px; margin: auto; background: var(--calm); animation: cl-clin 1.2s steps(2, jump-none) infinite }
+@keyframes cl-clin { to { opacity: .25 } }
+@media (prefers-reduced-motion: reduce) { .cl-vif { animation: none } }
+.cl-afil { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior: contain }
+.cl-afil > p { margin: 0; font-size: 12px }
+.cl-afil > .cl-out { padding-left: 0 }
+.cl-afil .step canvas.mini { flex: none; width: 56px; height: 8px; margin: 0 }
+
+/* Composer */
+.composer.cl-composer { margin: 8px auto 18px; width: calc(100% - 48px); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); background: var(--panel); display: flex; align-items: flex-end; gap: 10px; padding: 9px 11px; flex-wrap: wrap; flex: none }
+.cl-composer textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: none; background: none; color: var(--ink); font: inherit; font-size: 13px; line-height: 1.55; padding: 2px 0; max-height: 12.5em }
+.cl-composer textarea::placeholder { color: var(--ink-3) }
+.cl-composer textarea:disabled { cursor: not-allowed }
+.cl-composer .acterr { flex-basis: 100%; order: 3 }
+.cl-send { display: grid; place-items: center; width: 30px; height: 26px; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink) }
+.cl-send:disabled { opacity: .4; cursor: default }
+
+/* Messages en attente, et quand les envoyer */
+.cl-attente { flex: none; margin: 8px auto 0; width: calc(100% - 48px); max-height: 32vh; overflow: auto; border: 1.5px dashed var(--line-2); background: var(--raised); color: var(--ink) }
+.cl-attente > div { display: flex; align-items: center; gap: 10px; padding: 7px 10px }
+.cl-attente > div + div { border-top: 1.5px dashed var(--line-2) }
+.cl-attente > div > .i { flex: none }
+.cl-attente p { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 2px }
+.cl-attente b { font-weight: 500; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.cl-attente p > span, .cl-quand > span { font-size: 11.5px; color: var(--ink-3) }
+.cl-attente .btns { display: flex; flex: none; gap: 4px }
+.cl-attente > .acterr { display: block; padding: 0 10px 8px }
+.cl-quand { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 }
+.cl-quand button { padding: 4px 9px; font: inherit; font-size: 12px; border: 1.5px solid var(--line-2); background: none; color: var(--ink-3) }
+.cl-quand button + button { margin-left: -1.5px }
+.cl-quand button[aria-pressed='true'] { position: relative; border-color: var(--line); background: var(--calm-wash); color: var(--ink) }
+.cl-quand > span { margin-left: 10px }
+
+/* Markdown */
+/* Terminal brut */
+.cl-termwrap { flex: 1; overflow: auto; padding: 16px 24px; min-height: 0 }
+.cl-term { margin: 0; padding: 12px 14px; background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); font: inherit; font-size: 12px; line-height: 1.5; color: var(--ink-2); white-space: pre; overflow-x: auto; min-height: 100% }
+.cl-keys { display: flex; gap: 6px; padding: 8px 24px 0; flex-wrap: wrap; align-items: center; flex: none }
+.cl-keys button { min-width: 40px; height: 32px; padding: 0 10px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 700; font-size: 12px; box-shadow: 1px 1px 0 var(--line) }
+.cl-keys button:active { transform: translate(1px, 1px); box-shadow: none }
+
+/* Fichiers */
+.cl-files { grid-column: 1; overflow: auto; padding: 16px 24px; border-right: 1.5px solid var(--line); min-height: 0 }
+
+/* Colonne d'infos */
+.cl-body .sinfo { padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow: auto; min-height: 0 }
+.cl-body .sinfo h4 { margin: 0 0 8px; font-family: var(--fd); font-weight: 400; font-size: 12.5px }
+.cl-body .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 12px }
+.cl-body .kv span:nth-child(odd) { color: var(--ink-3) }
+.cl-body .kv span:nth-child(even) { color: var(--ink-2); text-align: right; overflow-wrap: anywhere }
+.cl-body .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px }
+.cl-body .files li { display: flex; gap: 8px; color: var(--ink-2); min-width: 0 }
+.cl-body .files li > :first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left }
+.cl-topic { margin: 0; color: var(--ink-2); font-size: 12px }
+
+/* Aperçu (panneau latéral ; pleine page sur téléphone) */
+.cl-preview { display: flex; flex-direction: column; min-height: 0; background: var(--panel) }
+.cl-preview header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1.5px solid var(--line); background: repeating-linear-gradient(180deg, var(--stripe) 0 1px, var(--panel) 1px 3px) }
+.cl-preview header b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--panel); padding: 0 6px; font-family: var(--fd); font-weight: 400; font-size: 12px }
+.cl-preview header a { color: var(--ink-2); font-size: 12px; background: var(--panel); padding: 0 6px }
+.cl-preview header svg.i { background: var(--panel) }
+.cl-preview header .btn { background: var(--panel); padding: 4px 6px }
+.cl-pbody { flex: 1; min-height: 0; display: flex; overflow: auto; background: var(--raised) }
+.cl-pbody img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; image-rendering: auto }
+.cl-pbody iframe { flex: 1; width: 100%; border: 0; background: var(--foam) }
+.cl-ptext { margin: 0; padding: 12px; font: inherit; font-size: 12px; white-space: pre-wrap; color: var(--ink-2); width: 100% }
+
+/* Menus de Claude en boutons */
+.cl-body .ask.cl-menu { flex-direction: column; align-items: stretch; gap: 8px; flex: none }
+.cl-body .convo-wrap > .ask { margin: 8px 24px 0; flex: none; max-height: 50%; overflow: auto }
+.cl-mbody pre { margin: 0; font: inherit; font-size: 12.5px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere }
+.cl-mopt { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 9px 12px; text-align: left; font: inherit; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); box-shadow: 1px 1px 0 var(--line) }
+.cl-mopt span { font-size: 12px; color: var(--ink-3) }
+.cl-mopt[aria-pressed="true"] { background: var(--calm-wash) }
+.cl-mopt:disabled { opacity: .6 }
+.cl-mfree { display: flex; gap: 8px }
+.cl-mfree input, .cl-cmds > input { flex: 1; min-width: 0; padding: 8px 10px; font: inherit; font-size: 13px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink) }
+
+/* Réglages rapides et commandes */
+.cl-quick { flex: none; width: calc(100% - 48px); margin: 8px auto 0; display: flex; flex-direction: column; gap: 8px }
+.cl-qrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
+.cl-qrow > button { height: 28px; padding: 0 10px; font: inherit; font-size: 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); white-space: nowrap }
+.cl-qrow > button:disabled { opacity: .45 }
+.cl-cmds { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px solid var(--line); background: var(--raised) }
+.cl-cmds > input { flex: none }
+.cl-cmdlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; max-height: 34vh; overflow: auto }
+.cl-cmdlist button { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; padding: 7px 10px; text-align: left; font: inherit; font-size: 12px; border: 1.5px solid var(--line-2); background: var(--panel); color: var(--ink); overflow-wrap: anywhere }
+.cl-cmdlist button span { color: var(--ink-3); font-size: 11.5px }
+.cl-sugg { flex-basis: 100%; display: flex; flex-direction: column; max-height: 30vh; overflow: auto; border-bottom: 1px dashed var(--line-2) }
+.cl-sugg button { padding: 6px 4px; text-align: left; font: inherit; font-size: 12px; border: 0; background: none; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none }
+.cl-sugg button:hover { background: var(--raised) }
+.cl-sugg span { color: var(--ink-3) }
+
+/* Pièces jointes et documents */
+.cl-drop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; font-family: var(--fd); font-size: 18px; background: var(--calm-wash); color: var(--ink); border: 3px dashed var(--calm); pointer-events: none }
+.cl-pieces { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px }
+.cl-pieces > span { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 6px; font-size: 12px; border: 1.5px solid var(--line-2); background: var(--raised); overflow-wrap: anywhere }
+.cl-pieces .bad { border-color: var(--fault); color: var(--fault) }
+.cl-pieces button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; background: none; color: inherit }
+.cl-docs { display: flex; flex-wrap: wrap; gap: 8px }
+.cl-tele { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: center; max-width: 100%; padding: 8px 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; box-shadow: 2px 2px 0 var(--line); overflow-wrap: anywhere }
+.cl-tele span { grid-column: 2; font-size: 11.5px; color: var(--ink-3) }
+.cl-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 100% }
+.cl-frow { flex-wrap: wrap }
+.cl-compare { flex-basis: 100%; display: flex; flex-direction: column; gap: 10px; padding: 4px 0 14px; min-width: 0 }
+.cl-plus { position: relative; display: grid }
+.cl-menu { position: absolute; left: -2px; bottom: calc(100% + 8px); z-index: 6; display: flex; flex-direction: column; min-width: 210px; border: 1.5px solid var(--line); background: var(--panel); box-shadow: 2px 2px 0 var(--line) }
+.cl-menu button { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; white-space: nowrap }
+.cl-menu button + button { border-top: 1.5px dashed color-mix(in srgb, var(--line) 30%, transparent) }
+.cl-menu button:hover { background: var(--raised) }
+.cl-frow { display: flex; align-items: center; gap: 8px }
+.cl-frow > :first-child { flex: 1; min-width: 0 }
+.cl-frow > a { flex: none; text-decoration: none }
+
+/* Nouvelle version de Claude Code */
+.cl-update { display: flex; align-items: center; gap: 12px; margin: 8px 16px 0; padding: 8px 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink-2); font-size: 12px }
+.cl-update > span:first-child { flex: 1; min-width: 0 }
+
+/* Téléphone */
+@media (max-width: 759px) {
+  .tabs.cl-tabs { padding: 0 8px; overflow-x: auto }
+  .cl-tabs .tab { padding: 0 8px; height: 40px; font-size: 12px; white-space: nowrap }
+  .cl-pill, .cl-infos { display: none }
+  .sbody.cl-body, .cl-full.with-preview .cl-body { grid-template-columns: minmax(0, 1fr) }
+  .cl-body .sinfo { display: none }
+  .cl-body .convo-wrap { border-right: 0 }
+  .cl-body .convo { padding: 14px 12px 8px; gap: 14px }
+  .cl-body .turn { grid-template-columns: minmax(0, 1fr); gap: 4px }
+  .cl-body .turn .who { display: none }
+  .cl-body .turn.me { margin-top: 6px }
+  .cl-body .turn.me p { max-width: 88%; font-size: 14px }
+  .cl-answer { padding: 12px }
+  .cl-steps > summary { padding: 8px 0 }
+  .cl-body .think { flex-wrap: wrap }
+  .cl-body .think canvas { width: 90px; height: 21px }
+  .cl-body .think .btn { flex: 1 1 100%; min-height: 40px }
+  .cl-body .think kbd { display: none }
+  .cl-body .ask .btns { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+  .cl-body .ask .btn { height: 42px; justify-content: center }
+  .composer.cl-composer { width: calc(100% - 24px); margin: 8px 12px 10px }
+  .cl-enter { display: none }
+  .cl-attente { width: calc(100% - 24px) }
+  .cl-attente > div { flex-wrap: wrap }
+  .cl-attente p { flex: 1 1 calc(100% - 40px) }
+  .cl-attente .btns { width: 100%; justify-content: flex-end }
+  .cl-attente .btn { min-height: 40px }
+  .cl-quand button { flex: 1; min-height: 40px }
+  .cl-quand > span { flex-basis: 100%; margin: 5px 0 0 }
+  .cl-termwrap { padding: 10px 12px }
+  .cl-keys { padding: 6px 8px; overflow-x: auto; flex-wrap: nowrap; background: var(--raised); border-top: 1.5px solid var(--line) }
+  .cl-keys button { flex: none; height: 36px }
+  .cl-files { padding: 12px; border-right: 0 }
+  .cl-preview { position: fixed; inset: 0; z-index: 40; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom) }
+  .cl-quick { width: calc(100% - 24px) }
+  .cl-qrow { flex-wrap: nowrap; overflow-x: auto }
+  .cl-qrow > button { height: 36px; flex: none }
+  .cl-tile { min-height: 0 }
+  .cl-tdel .btn { min-height: 36px }
+  .cl-body .convo-wrap > .ask { margin: 8px 12px 0 }
+  .cl-mfree input, .cl-cmds > input, .cl-composer textarea { font-size: 16px }
+  .composer.cl-composer .cl-send { width: 36px; height: 36px }
+}

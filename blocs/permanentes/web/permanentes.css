@@ -1,0 +1,27 @@
+/* Bloc Permanentes : mise en page seulement. Couleurs = jetons du thème (contrat de style). */
+.perms a.permchip { text-decoration: none; color: inherit; border-radius: 99px }
+.perms a.permchip:hover .chip { border-color: var(--ink-3); color: var(--ink) }
+.perms a.permchip:focus-visible { outline: 2px solid var(--ink-3); outline-offset: 2px }
+.perms a.lbl { text-decoration: none }
+.perms a.lbl:hover { color: var(--ink) }
+.perms .lbl.bad { color: var(--fault); font-weight: 700 }
+
+.permfull { flex: 1; min-height: 0; overflow: auto; padding: 18px 22px 28px; display: flex; flex-direction: column; gap: 16px }
+.permfull .head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.permfull .head .big.bad { color: var(--fault) }
+.permfull .head .tx { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 180px }
+.permfull .head .tx b { font-weight: 700 }
+.permfull .head .tx span { color: var(--ink-3); font-size: 12px }
+.permfull .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start }
+.permfull .rows { margin: 0 -4px }
+.permfull .row { min-height: 54px; padding: 10px 4px; flex-wrap: wrap }
+.permfull .permrow:first-child .row { border-top: 0 }
+.permfull .permrow[data-focus="true"] { outline: 1.5px dashed var(--ink-3); outline-offset: 2px; border-radius: var(--r) }
+.permfull .row .right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+.permfull .src { color: var(--ink-3); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100% }
+.permfull .warnline { color: var(--caution); font-weight: 600; font-size: 12px }
+
+@media (max-width: 759px) {
+  .permfull { padding: 12px 12px 24px; gap: 12px }
+  .permfull .groups { grid-template-columns: minmax(0, 1fr); gap: 12px }
+}

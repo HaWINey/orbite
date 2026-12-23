@@ -1,0 +1,38 @@
+/* ---------- Les paroles ---------- */
+/* La nuit en trame par-dessus ce qui tourne : foncée à toute heure, donc toujours l'écume pour écrire. */
+.musl-paroles {
+  position: absolute; inset: 1.5px; display: block; overflow: hidden; container-type: inline-size; color: var(--foam); animation: musl-voile .3s ease-out;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--night) 92%, transparent) 0 25%, color-mix(in srgb, var(--night) 86%, transparent) 0 50%) 0 0 / 8px 8px
+}
+.musl-paroles.court { background: repeating-conic-gradient(color-mix(in srgb, var(--night) 84%, transparent) 0 25%, color-mix(in srgb, var(--night) 70%, transparent) 0 50%) 0 0 / 8px 8px }
+@keyframes musl-voile { from { opacity: 0 } }
+.musl-pzone {
+  position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 50cqw 7cqw; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(transparent 2%, var(--ink) 20% 80%, transparent 98%); mask-image: linear-gradient(transparent 2%, var(--ink) 20% 80%, transparent 98%)
+}
+.musl-pzone::-webkit-scrollbar { display: none }
+.musl-pl {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 7px 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere;
+  font-size: clamp(19px, 5.2cqw, 31px); line-height: 1.28; font-weight: 700; letter-spacing: -.02em; color: color-mix(in srgb, var(--foam) 68%, var(--night)); touch-action: manipulation
+}
+.musl-pl > span { min-width: 0; transform-origin: 0 50%; transform: scale(.93); transition: transform .28s cubic-bezier(.2, .8, .3, 1), color .2s }
+.musl-pl[aria-current] { color: var(--foam) }
+.musl-pl[aria-current] > span { transform: none }
+@media (hover: hover) { .musl-pl:hover { color: var(--light) } }
+.musl-pl:focus-visible { outline-offset: -2px }
+.musl-psilence { display: inline-flex; gap: 7px }
+.musl-psilence i { width: 9px; height: 9px; background: currentColor; opacity: .5 }
+[aria-current] > .musl-psilence i, .musl-pmot > .musl-psilence i { opacity: 1; animation: musl-psaute 1.2s ease-in-out infinite alternate }
+.musl-psilence i:nth-child(2) { animation-delay: .2s !important }
+.musl-psilence i:nth-child(3) { animation-delay: .4s !important }
+@keyframes musl-psaute { from { transform: translateY(3px); opacity: .35 } to { transform: translateY(-4px); opacity: 1 } }
+.musl-pzone.libre { padding: 8cqw 7cqw 16cqw; -webkit-mask-image: linear-gradient(var(--ink) 86%, transparent); mask-image: linear-gradient(var(--ink) 86%, transparent) }
+.musl-pzone.libre p { margin: 0; font-size: clamp(16px, 3.6cqw, 21px); line-height: 1.6; font-weight: 500; overflow-wrap: anywhere }
+.musl-pzone.libre .musl-pnote { margin-bottom: 20px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45; border: 1.5px dashed var(--light); color: var(--light) }
+.musl-pzone.libre:focus-visible { outline-offset: -4px }
+.musl-pmot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 0 9cqw; text-align: center }
+.musl-pmot b { font-size: clamp(16px, 4.4cqw, 24px); line-height: 1.4; font-weight: 700; text-wrap: balance }
+.musl-pcroche { width: clamp(60px, 17cqw, 108px); fill: var(--light) }
+.musl-suivre { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; font-family: var(--fd); font-size: 13px; color: var(--night); background: var(--foam); border: 1.5px solid var(--night) }
+.musl-pzone + .musl-suivre { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) }
+.musl-suivre:hover { background: var(--light) }
